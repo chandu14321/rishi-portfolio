@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-coffee-bean: #1a0706;
+    --color-racing-red: #dd0200;
+    --color-black-cherry: #55100d;
+    --color-alabaster: #d9d9d9;
+    --color-paper: #ede8e1;
+    --color-paper-dark: #e2ddd5;
+    --color-ink: #120605;
+    --color-muted: #8f8582;
+    --color-border-dark: #4a2825;
+    --hero-bg: #f3f3f3;
+  }
+
+  body {
+    font-family:
+      "Plus Jakarta Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #000000;
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family:
+    "Archivo",
+    "Unbounded",
+    "Syne",
+    -apple-system,
+    sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.075em;
+}
+
+.font-extended {
+  font-family: "Archivo", "Unbounded", "Syne", sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+.font-handwritten {
+  font-family: "Caveat", cursive;
+  font-feature-settings: "liga" 1;
+}
+
+.font-mono-code {
+  font-family: "Space Mono", monospace;
+}
+
+/* Architectural Graph Paper Grid with #D7D7D7 lines */
+.bg-graph-grid {
+  background-size: 32px 32px;
+  background-position: center center;
+  background-image:
+    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
+    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+}
+
+.bg-graph-grid-dense {
+  background-size: 24px 24px;
+  background-position: center center;
+  background-image:
+    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
+    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+}
+
+.bg-graph-grid-dark {
+  background-size: 32px 32px;
+  background-position: center center;
+  background-image:
+    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
+    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+}
+
+/* Wrinkled & Crumpled Paper Organic Shadow Gradients matching reference */
+.paper-crumple-overlay {
+  background:
+    radial-gradient(
+      ellipse at 22% 28%,
+      rgba(255, 255, 255, 0.7) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 78% 22%,
+      rgba(0, 0, 0, 0.045) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 45% 65%,
+      rgba(255, 255, 255, 0.55) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 88% 75%,
+      rgba(0, 0, 0, 0.055) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 12% 80%,
+      rgba(0, 0, 0, 0.04) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 60% 35%,
+      rgba(0, 0, 0, 0.035) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(0, 0, 0, 0.025) 100%
+    );
+  pointer-events: none;
+}
+
+/* Custom Fold Lines Across Paper */
+.paper-crease {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.03) 48%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(0, 0, 0, 0.025) 52%,
+    transparent 100%
+  );
+}
+
+/* Video Frame Crop Guide Lines */
+.crop-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #dd0200;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Typography Custom Tracking & Proportions for Portfolio Hero */
+.portfolio-letter {
+  display: inline-block;
+  transform-origin: bottom center;
+  user-select: none;
+}

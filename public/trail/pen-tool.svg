@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <g transform="translate(80, 80) rotate(-45) translate(-80, -80)">
+    <!-- Nib Base -->
+    <rect x="62" y="106" width="36" height="26" rx="6" fill="#949494" />
+    <!-- Nib Blade Body -->
+    <path d="M 62 102 L 46 62 L 80 14 L 114 62 L 98 102 Z" fill="#949494" />
+    <!-- Breather Hole & Center Slit -->
+    <circle cx="80" cy="62" r="6" fill="#EDE8E1" />
+    <line x1="80" y1="14" x2="80" y2="58" stroke="#EDE8E1" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+</svg>

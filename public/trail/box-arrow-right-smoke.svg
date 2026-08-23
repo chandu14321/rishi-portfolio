@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <filter id="smoke-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+  <!-- Smoky Blur Aura -->
+  <circle cx="65" cy="81" r="46" fill="#888888" opacity="0.25" filter="url(#smoke-blur)" />
+  <circle cx="95" cy="81" r="36" fill="#666666" opacity="0.2" filter="url(#smoke-blur)" />
+  <!-- Dashed Box -->
+  <rect x="28" y="50" width="62" height="62" rx="10" fill="none" stroke="#949494" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 14" />
+  <!-- Right Arrow Body & Head -->
+  <path d="M 68 81 L 132 81 M 106 59 L 134 81 L 106 103" fill="none" stroke="#949494" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

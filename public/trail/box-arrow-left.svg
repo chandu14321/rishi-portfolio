@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- Dashed Box -->
+  <rect x="70" y="50" width="62" height="62" rx="10" fill="none" stroke="#949494" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 14" />
+  <!-- Left Arrow Body & Head -->
+  <path d="M 92 81 L 28 81 M 54 59 L 26 81 L 54 103" fill="none" stroke="#949494" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
