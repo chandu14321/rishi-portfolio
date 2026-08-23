@@ -157,7 +157,7 @@ export const runHeroEntranceAnimation = (refs: HeroAnimationRefs) => {
     .to(arrowTip || {}, {
       strokeDashoffset: 0,
       opacity: 1,
-      duration: 0.22,
+      duration: 0.55,
       ease: 'power2.out',
     }, '+=0.1')
 
@@ -165,20 +165,20 @@ export const runHeroEntranceAnimation = (refs: HeroAnimationRefs) => {
     .to(refs.annotationArrowRef.current, {
       strokeDashoffset: 0,
       opacity: 1,
-      duration: 0.35,
+      duration: 0.85,
       ease: 'power1.inOut',
-    }, '-=0.04');
+    }, '-=0.08');
 
-    // 5c. Each Letter of "Rishi Charan" animates like a human writing strokes (summing to ~2.0s)
+    // 5c. Each Letter of "Rishi Charan" animates like a human writing strokes (summing to ~3.3s)
     if (nameStrokes.length > 0) {
       nameStrokes.forEach((stroke) => {
         const isDot = stroke.classList.contains('dot-stroke');
         tl.to(stroke, {
           strokeDashoffset: 0,
           opacity: 1,
-          duration: isDot ? 0.06 : 0.105,
+          duration: isDot ? 0.08 : 0.18,
           ease: isDot ? 'none' : 'power1.out',
-        }, isDot ? '+=0.02' : '+=0.01');
+        }, isDot ? '+=0.03' : '+=0.015');
       });
     }
 
