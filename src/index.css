@@ -58,7 +58,7 @@
 
 /* Architectural Graph Paper Grid with #D7D7D7 lines */
 .bg-graph-grid {
-  background-size: 32px 32px;
+  background-size: 51.2px 51.2px;
   background-position: center center;
   background-image:
     linear-gradient(to right, #d7d7d7 1px, transparent 1px),
@@ -66,7 +66,7 @@
 }
 
 .bg-graph-grid-dense {
-  background-size: 24px 24px;
+  background-size: 38.4px 38.4px;
   background-position: center center;
   background-image:
     linear-gradient(to right, #d7d7d7 1px, transparent 1px),
@@ -74,7 +74,7 @@
 }
 
 .bg-graph-grid-dark {
-  background-size: 32px 32px;
+  background-size: 51.2px 51.2px;
   background-position: center center;
   background-image:
     linear-gradient(to right, #d7d7d7 1px, transparent 1px),
