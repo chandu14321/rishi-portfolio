@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react";
+import React from 'react';
 
 interface HeroAnnotationProps {
   arrowRef?: React.RefObject<SVGPathElement | null>;
@@ -55,201 +55,33 @@ export const HeroAnnotation: React.FC<HeroAnnotationProps> = ({
         ref={textRef as React.Ref<HTMLDivElement>}
         id="hero-name-strokes-container"
         className="flex items-center pt-8 sm:pt-10 md:pt-11 pl-1.5 mt-15"
+        style={{ marginLeft: '-30px' }}
       >
         <svg
           viewBox="0 0 185 40"
-          className="w-[145px] sm:w-[175px] md:w-[205px] lg:w-[235px] h-auto overflow-visible -rotate-1"
+          className="w-[200px] sm:w-[242px] md:w-[283px] lg:w-[324px] h-auto overflow-visible -rotate-1"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Word 1: Rishi */}
-          {/* R: Stroke 1 - Vertical downstroke */}
-          <path
-            className="name-stroke"
-            d="M 8 10.5 C 7.8 17, 7.3 24, 7 32"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          {/* R: Stroke 2 - Top rounded loop */}
-          <path
-            className="name-stroke"
-            d="M 7.5 10.5 C 13.5 8.5, 21.5 9.5, 21.5 16 C 21.5 21, 14.5 21.5, 8 21.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* R: Stroke 3 - Kick leg */}
-          <path
-            className="name-stroke"
-            d="M 14 21.5 C 16.5 24.5, 19.5 28.5, 23 32"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-
-          {/* i: Stroke 4 - Downstem */}
-          <path
-            className="name-stroke"
-            d="M 29 18.5 L 29 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {/* i: Stroke 5 - Dot */}
-          <path
-            className="name-stroke dot-stroke"
-            d="M 29 13.5 L 29.3 14.3"
-            stroke="#0B0B0B"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-
-          {/* s: Stroke 6 - Natural handwritten 's' */}
-          <path
-            className="name-stroke"
-            d="M 41.5 19.5 C 39.5 18, 35 18, 35 22 C 35 25.5, 42.5 25, 42.5 29 C 42.5 32.5, 36.5 33, 34 31"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* h: Stroke 7 - Tall ascender downstroke */}
-          <path
-            className="name-stroke"
-            d="M 48.5 9.5 L 48.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          {/* h: Stroke 8 - Arch & downward leg */}
-          <path
-            className="name-stroke"
-            d="M 48.5 21.5 C 51.5 18.5, 57.5 18.5, 57.5 23.5 L 57.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* i: Stroke 9 - Downstem */}
-          <path
-            className="name-stroke"
-            d="M 64.5 18.5 L 64.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {/* i: Stroke 10 - Dot */}
-          <path
-            className="name-stroke dot-stroke"
-            d="M 64.5 13.5 L 64.8 14.3"
-            stroke="#0B0B0B"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-
-          {/* Word 2: Charan */}
-          {/* C: Stroke 11 - Casual printed capital C (similar to 'S' style in reference) */}
-          <path
-            className="name-stroke"
-            d="M 88 12.5 C 83.5 9.5, 74 11.5, 73.5 21 C 72.5 29.5, 82 32.5, 88.5 29.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* h: Stroke 12 - Tall ascender downstroke */}
-          <path
-            className="name-stroke"
-            d="M 95.5 9.5 L 95.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          {/* h: Stroke 13 - Arch & downward leg */}
-          <path
-            className="name-stroke"
-            d="M 95.5 21.5 C 98.5 18.5, 104.5 18.5, 104.5 23.5 L 104.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* a: Stroke 14 - Round body loop (matching 'a' in Raagav/Sundar) */}
-          <path
-            className="name-stroke"
-            d="M 119 21 C 116.5 18.5, 111 19, 111 25 C 111 31, 116.5 31.5, 119 28"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* a: Stroke 15 - Right downstem */}
-          <path
-            className="name-stroke"
-            d="M 119 19 L 119 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-
-          {/* r: Stroke 16 - Short downstem (matching 'r' in Sundar) */}
-          <path
-            className="name-stroke"
-            d="M 127.5 19 L 127.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {/* r: Stroke 17 - Top curved hook */}
-          <path
-            className="name-stroke"
-            d="M 127.5 22.5 C 129.5 19.5, 133.5 19, 136.5 20.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-
-          {/* a: Stroke 18 - Round body loop (matching 'a' in Raagav/Sundar) */}
-          <path
-            className="name-stroke"
-            d="M 149 21 C 146.5 18.5, 141 19, 141 25 C 141 31, 146.5 31.5, 149 28"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* a: Stroke 19 - Right downstem */}
-          <path
-            className="name-stroke"
-            d="M 149 19 L 149 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-
-          {/* n: Stroke 20 - Short downstem (matching 'n' in Sundar) */}
-          <path
-            className="name-stroke"
-            d="M 157.5 19 L 157.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          {/* n: Stroke 21 - Arch & right downstem */}
-          <path
-            className="name-stroke"
-            d="M 157.5 22.5 C 160.5 19, 166.5 19, 166.5 23.5 L 166.5 31.5"
-            stroke="#0B0B0B"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          {/* Traced Handwritten Strokes for "Rishi Charan" from reference image */}
+          <path className="name-stroke" d="M 42.89 20.54 L 43.50 19.64 L 47.21 18.44 L 49.82 18.44 L 52.13 20.04 L 51.63 22.35 L 45.50 26.87 L 44.10 26.77 L 43.40 20.54" stroke="#0B0B0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 44.30 26.97 L 44.70 32.29" stroke="#0B0B0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 46.21 26.67 L 50.53 29.98 L 53.14 30.89" stroke="#0B0B0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 55.95 27.27 L 56.65 30.79 L 57.25 31.19 L 58.26 30.79" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke dot-stroke" d="M 56.05 23.46 L 56.15 23.46" stroke="#0B0B0B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 60.37 31.99 L 62.88 31.99 L 64.99 30.69 L 64.68 29.38 L 60.47 28.08 L 61.37 26.27 L 63.58 25.36" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 67.29 20.24 L 68.60 29.38 L 69.50 29.38 L 71.01 27.67 L 72.52 27.27 L 74.53 30.69 L 76.13 31.09" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 68.90 30.89 L 68.90 29.68" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke dot-stroke" d="M 78.44 23.56 L 78.54 23.56" stroke="#0B0B0B" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 78.44 27.07 L 79.14 30.99" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 99.53 19.14 L 98.83 18.54 L 96.62 18.84 L 92.20 22.25 L 89.59 26.57 L 89.19 30.69 L 91.29 33.00 L 94.81 33.30 L 98.32 32.29 L 102.24 30.18" stroke="#0B0B0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 103.65 21.35 L 104.65 31.09" stroke="#0B0B0B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 104.75 29.48 L 106.76 27.77 L 108.06 27.57 L 110.37 30.79 L 111.78 30.79 L 113.19 30.18 L 114.09 27.57 L 115.50 26.97 L 116.30 29.08 L 114.49 31.09 L 113.59 31.09 L 113.19 30.38" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 116.10 29.38 L 118.21 30.79 L 120.32 30.28" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 121.22 26.67 L 122.02 28.18 L 122.22 30.59" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 124.33 25.97 L 122.02 27.97" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 133.17 26.37 L 133.67 27.67 L 133.27 29.18 L 130.66 29.48 L 129.15 27.97 L 128.85 26.47 L 127.75 26.17 L 126.04 28.38 L 126.04 29.68 L 126.64 30.08 L 129.15 28.08" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="name-stroke" d="M 142.11 29.08 L 139.60 29.18 L 136.88 25.77 L 135.78 25.87 L 133.87 27.47" stroke="#0B0B0B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
     </div>
