@@ -3,43 +3,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Hero } from './components/Hero/Hero';
-import { About } from './components/About/About';
-import { HeroGrid } from './components/Hero/HeroGrid';
-import { ImageTrail } from './components/ui/ImageTrail';
-import { MusicPlayer } from './components/ui/MusicPlayer';
+import { Hero } from "./components/Hero/Hero";
+import { About } from "./components/About/About";
+import { HeroGrid } from "./components/Hero/HeroGrid";
+import { ImageTrail } from "./components/ui/ImageTrail";
+import { MusicPlayer } from "./components/ui/MusicPlayer";
 
 const TRAIL_ICONS = [
-  '/trail/cursor-box.svg',
-  '/trail/box-arrow-left.svg',
-  '/trail/box-arrow-right-smoke.svg',
-  '/trail/pen-tool.svg',
-  '/trail/horizontal-resize.svg',
-  '/trail/hand-tool.svg',
-  '/trail/cursor-box.svg',
-  '/trail/box-arrow-left.svg',
-  '/trail/box-arrow-right-smoke.svg',
-  '/trail/pen-tool.svg',
-  '/trail/horizontal-resize.svg',
-  '/trail/hand-tool.svg',
-  '/trail/cursor-box.svg',
-  '/trail/box-arrow-left.svg',
-  '/trail/box-arrow-right-smoke.svg',
-  '/trail/pen-tool.svg',
-  '/trail/horizontal-resize.svg',
-  '/trail/hand-tool.svg',
-  '/trail/cursor-box.svg',
-  '/trail/box-arrow-left.svg',
-  '/trail/box-arrow-right-smoke.svg',
-  '/trail/pen-tool.svg',
-  '/trail/horizontal-resize.svg',
-  '/trail/hand-tool.svg',
+  "/trail/cursor-box.svg",
+  "/trail/box-arrow-left.svg",
+  "/trail/box-arrow-right-smoke.svg",
+  "/trail/pen-tool.svg",
+  "/trail/horizontal-resize.svg",
+  "/trail/hand-tool.svg",
+  "/trail/cursor-box.svg",
+  "/trail/box-arrow-left.svg",
+  "/trail/box-arrow-right-smoke.svg",
+  "/trail/pen-tool.svg",
+  "/trail/horizontal-resize.svg",
+  "/trail/hand-tool.svg",
+  "/trail/cursor-box.svg",
+  "/trail/box-arrow-left.svg",
+  "/trail/box-arrow-right-smoke.svg",
+  "/trail/pen-tool.svg",
+  "/trail/horizontal-resize.svg",
+  "/trail/hand-tool.svg",
+  "/trail/cursor-box.svg",
+  "/trail/box-arrow-left.svg",
+  "/trail/box-arrow-right-smoke.svg",
+  "/trail/pen-tool.svg",
+  "/trail/horizontal-resize.svg",
+  "/trail/hand-tool.svg",
 ];
 
 export default function App() {
   return (
-    <div 
-      id="portfolio-app-root" 
+    <div
+      id="portfolio-app-root"
       className="relative min-h-screen w-full select-none bg-white text-[#0B0B0B]"
     >
       {/* 1. Global Background Grid & Wrinkled Paper Creases (Stretches across all scrolled content) */}
@@ -63,8 +63,8 @@ export default function App() {
       </div>
 
       {/* 4. Fixed Media Turntable Controller */}
-      <MusicPlayer 
-        src="https://www.youtube.com/watch?v=lCKU-tI-upI&list=PLXiA6J3GRlnPx1V6GFVQpkzGyaCoIgeNN&index=5" 
+      <MusicPlayer
+        src="https://www.youtube.com/watch?v=lCKU-tI-upI&list=PLXiA6J3GRlnPx1V6GFVQpkzGyaCoIgeNN&index=5"
         coverArt="/worry_cover.jpg"
       />
     </div>
