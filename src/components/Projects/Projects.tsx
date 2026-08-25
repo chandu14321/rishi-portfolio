@@ -51,6 +51,8 @@ export const Projects: React.FC = () => {
   const fullscreenOpenRef = useRef<boolean>(false);
   // stored rect for fullscreen expand/collapse
   const originRectRef = useRef<OriginRect | null>(null);
+  // ScrollTrigger controller reference
+  const stControllerRef = useRef<{ kill: () => void; scrollToIndex: (index: number) => void } | null>(null);
 
   // ── State ───────────────────────────────────────────────────────────────
   const [activeIndex, setActiveIndex] = useState(0);
@@ -87,13 +89,16 @@ export const Projects: React.FC = () => {
     const section = sectionRef.current;
     if (!section) return;
 
-    const cleanup = createProjectScrollTrigger(
+    const controller = createProjectScrollTrigger(
       section,
       PROJECTS.length,
       (index) => onScrollIndexRef.current(index),
     );
+    stControllerRef.current = controller;
 
-    return cleanup;
+    return () => {
+      controller.kill();
+    };
   }, []); // ← empty deps intentional: stable, never recreated
 
   // ── Hover (desktop) ─────────────────────────────────────────────────────
@@ -123,24 +128,27 @@ export const Projects: React.FC = () => {
   // ── Close fullscreen ─────────────────────────────────────────────────────
   //
   // Called by ProjectFullscreen AFTER its close animation completes.
-  // The overlay handles its own collapseFromFullscreen animation.
+  // Restores page scroll position to the current project's progress.
   //
   const handleCloseFullscreen = useCallback(() => {
     setIsFullscreenOpen(false);
+    requestAnimationFrame(() => {
+      stControllerRef.current?.scrollToIndex(activeIndexRef.current);
+    });
   }, []);
 
-  // ── Fullscreen project navigation syncs back to overview ─────────────────
+  // ── Fullscreen project navigation syncs back to overview & scroll position ─
   const handleFullscreenIndexChange = useCallback((index: number) => {
     activeIndexRef.current = index;
     setActiveIndex(index);
+    stControllerRef.current?.scrollToIndex(index);
   }, []);
 
-  // ── Select from list (opens fullscreen) ──────────────────────────────────
+  // ── Select from list (syncs scroll + opens fullscreen) ───────────────────
   const handleListSelect = useCallback((index: number) => {
-    // First update the active index so the preview transitions to the clicked project
     activeIndexRef.current = index;
     setActiveIndex(index);
-    // Then open fullscreen after a brief delay to let the preview settle
+    stControllerRef.current?.scrollToIndex(index);
     setTimeout(handleOpenFullscreen, 30);
   }, [handleOpenFullscreen]);
 
@@ -148,7 +156,7 @@ export const Projects: React.FC = () => {
     <section
       id="projects-section"
       ref={sectionRef}
-      className="relative w-full z-10 overflow-x-hidden text-white"
+      className="relative w-full z-10 overflow-hidden text-white"
       style={{ minHeight: '100vh' }}
       aria-label="Projects"
     >
@@ -185,7 +193,7 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* ── Right: Project List ───────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col justify-center overflow-y-auto md:overflow-visible">
+        <div className="flex-1 flex flex-col justify-center overflow-hidden md:overflow-visible">
           <div className="px-5 md:px-10 xl:px-14 py-5 md:py-[51.2px]">
             <ProjectList
               projects={PROJECTS}

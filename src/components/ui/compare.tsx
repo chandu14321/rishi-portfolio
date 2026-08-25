@@ -156,21 +156,25 @@ export const Compare: React.FC<CompareProps> = ({
         )}
       </div>
 
-      {/* ── Labels ── */}
-      <div
-        className="absolute top-3 left-3 z-10 font-mono-code text-white/70"
-        style={{ fontSize: '9px', letterSpacing: '0.2em', textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}
-        aria-hidden="true"
-      >
-        {firstLabel}
-      </div>
-      <div
-        className="absolute top-3 right-3 z-10 font-mono-code text-white/70"
-        style={{ fontSize: '9px', letterSpacing: '0.2em', textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}
-        aria-hidden="true"
-      >
-        {secondLabel}
-      </div>
+      {/* ── Labels (rendered only if non-empty) ── */}
+      {firstLabel && (
+        <div
+          className="absolute top-3 left-3 z-10 font-mono-code text-white/70"
+          style={{ fontSize: '9px', letterSpacing: '0.2em', textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}
+          aria-hidden="true"
+        >
+          {firstLabel}
+        </div>
+      )}
+      {secondLabel && (
+        <div
+          className="absolute top-3 right-3 z-10 font-mono-code text-white/70"
+          style={{ fontSize: '9px', letterSpacing: '0.2em', textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}
+          aria-hidden="true"
+        >
+          {secondLabel}
+        </div>
+      )}
 
       {/* ── Handlebar ── */}
       {showHandlebar && <Handlebar pct={sliderPct} />}

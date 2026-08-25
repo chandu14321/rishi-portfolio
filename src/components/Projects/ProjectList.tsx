@@ -38,17 +38,6 @@ export const ProjectList: React.FC<ProjectListProps> = ({
 
   return (
     <div className="flex flex-col justify-center h-full px-6 md:px-0">
-      {/* ── Section heading ── */}
-      <div className="flex items-center gap-4 mb-8 md:mb-10">
-        <span
-          className="font-extended text-white/50 uppercase whitespace-nowrap"
-          style={{ fontSize: '11px', letterSpacing: '0.25em' }}
-        >
-          My Projects
-        </span>
-        <div className="flex-1 h-px bg-white/15" />
-      </div>
-
       {/* ── Project list ── */}
       <ol className="flex flex-col gap-0" role="list">
         {projects.map((project, index) => {

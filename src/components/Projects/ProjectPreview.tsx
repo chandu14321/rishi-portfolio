@@ -11,10 +11,10 @@
  * - On index change, old preview wipes out, new preview wipes in.
  */
 
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { transitionPreview } from '../../lib/animations/projectsAnimations';
-import type { Project } from './projectsData';
+import React, { useEffect, useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { transitionPreview } from "../../lib/animations/projectsAnimations";
+import type { Project } from "./projectsData";
 
 // ─── Editorial Placeholder ───────────────────────────────────────────────────
 
@@ -23,8 +23,14 @@ interface PlaceholderProps {
   isActive: boolean;
 }
 
-const ProjectPlaceholder: React.FC<PlaceholderProps> = ({ project, isActive }) => (
-  <div className="absolute inset-0 select-none overflow-hidden" style={{ background: 'transparent' }}>
+const ProjectPlaceholder: React.FC<PlaceholderProps> = ({
+  project,
+  isActive,
+}) => (
+  <div
+    className="absolute inset-0 select-none overflow-hidden"
+    style={{ background: "transparent" }}
+  >
     {/* Black paper texture + inverted grid — continues the section bg */}
     <img
       src="/textures/black paper.png"
@@ -34,20 +40,14 @@ const ProjectPlaceholder: React.FC<PlaceholderProps> = ({ project, isActive }) =
     />
     <div className="absolute inset-0 bg-graph-grid-invert mix-blend-screen pointer-events-none" />
 
-    {/* Accent stripe */}
-    <div
-      className="absolute top-0 left-0 right-0 z-10"
-      style={{ height: '3px', background: project.accentColor }}
-    />
-
-    {/* Watermark number */}
+    {/* Water k number */}
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
       <span
         className="font-display font-black leading-none text-white pointer-events-none"
         style={{
-          fontSize: 'clamp(100px, 22vw, 280px)',
-          letterSpacing: '-0.085em',
-          fontStretch: '125%',
+          fontSize: "clamp(100px, 22vw, 280px)",
+          letterSpacing: "-0.085em",
+          fontStretch: "125%",
           opacity: 0.06,
         }}
         aria-hidden="true"
@@ -61,23 +61,23 @@ const ProjectPlaceholder: React.FC<PlaceholderProps> = ({ project, isActive }) =
       <div>
         <p
           className="font-mono-code uppercase text-white/40"
-          style={{ fontSize: '10px', letterSpacing: '0.18em' }}
+          style={{ fontSize: "10px", letterSpacing: "0.18em" }}
         >
           {project.category}
         </p>
         <p
           className="font-extended text-white mt-1"
-          style={{ fontSize: '13px', letterSpacing: '-0.01em' }}
+          style={{ fontSize: "13px", letterSpacing: "-0.01em" }}
         >
           {project.title}
         </p>
       </div>
       <span
         className="font-mono-code text-white/40"
-        style={{ fontSize: '10px', letterSpacing: '0.12em' }}
+        style={{ fontSize: "10px", letterSpacing: "0.12em" }}
         aria-hidden="true"
       >
-        {isActive ? 'CLICK TO EXPAND →' : ''}
+        {isActive ? "CLICK TO EXPAND →" : ""}
       </span>
     </div>
   </div>
@@ -112,7 +112,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
     itemRefs.current.forEach((el, i) => {
       if (!el) return;
       gsap.set(el, {
-        clipPath: i === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)',
+        clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
         zIndex: i === 0 ? 10 : 1,
       });
     });
@@ -128,7 +128,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
 
     if (!incoming) return;
 
-    const direction = activeIndex > prev ? 'forward' : 'backward';
+    const direction = activeIndex > prev ? "forward" : "backward";
     prevIndexRef.current = activeIndex;
 
     transitionPreview(incoming, outgoing, direction);
@@ -157,7 +157,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
       aria-label="Expand project to fullscreen"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           onClick();
         }
@@ -194,7 +194,10 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
               />
             )
           ) : (
-            <ProjectPlaceholder project={project} isActive={i === activeIndex} />
+            <ProjectPlaceholder
+              project={project}
+              isActive={i === activeIndex}
+            />
           )}
         </div>
       ))}

@@ -59,21 +59,23 @@ export default function App() {
         {/* Hero — untouched */}
         <Hero />
 
-        {/* Marquee separator: Hero → Projects */}
+        {/* Marquee separator: Hero → Projects (Black theme) */}
         <SectionMarquee
-          text="MOTION DESIGN / VIDEO EDITING"
+          text="MY PROJECTS"
           direction="ltr"
           speed={5}
+          theme="black"
         />
 
         {/* Projects section */}
         <Projects />
 
-        {/* Marquee separator: Projects → About */}
+        {/* Marquee separator: Projects → About (White theme) */}
         <SectionMarquee
           text="BRANDING / GRAPHIC DESIGN"
           direction="rtl"
-          speed={4}
+          speed={7.5}
+          theme="white"
         />
 
         {/* About — untouched */}

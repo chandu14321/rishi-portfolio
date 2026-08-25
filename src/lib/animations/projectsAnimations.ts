@@ -34,6 +34,11 @@ export interface OriginRect {
 
 // ─── Scroll Trigger ──────────────────────────────────────────────────────────
 
+export interface ProjectScrollTriggerController {
+  kill: () => void;
+  scrollToIndex: (index: number) => void;
+}
+
 /**
  * Creates a pinned scroll trigger for the Projects section.
  * The section is pinned while the user scrolls through (projectCount - 1)
@@ -42,16 +47,21 @@ export interface OriginRect {
  * The ScrollTrigger instance is STABLE — it is never recreated on re-render.
  * The onIndexChange callback is called via a ref pattern to avoid stale closures.
  *
- * @returns cleanup function (kills the trigger)
+ * @returns controller with kill() and scrollToIndex(index)
  */
 export const createProjectScrollTrigger = (
   sectionEl: HTMLElement,
   projectCount: number,
   onIndexChange: (index: number) => void,
-): (() => void) => {
+): ProjectScrollTriggerController => {
   registerScrollTrigger();
 
-  if (projectCount <= 1) return () => {};
+  if (projectCount <= 1) {
+    return {
+      kill: () => {},
+      scrollToIndex: () => {},
+    };
+  }
 
   // Detect touch/no-hover devices — disable snap on mobile for natural momentum
   const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -86,8 +96,23 @@ export const createProjectScrollTrigger = (
     },
   });
 
-  return () => {
-    st.kill();
+  const scrollToIndex = (index: number) => {
+    if (!st) return;
+    const clampedIndex = Math.max(0, Math.min(index, projectCount - 1));
+    currentIndex = clampedIndex;
+    const totalDist = st.end - st.start;
+    const targetScroll = st.start + (clampedIndex / (projectCount - 1)) * totalDist;
+    
+    // Update scroll position
+    window.scrollTo({ top: targetScroll, behavior: 'instant' });
+    st.scroll(targetScroll);
+  };
+
+  return {
+    kill: () => {
+      st.kill();
+    },
+    scrollToIndex,
   };
 };
 
@@ -193,48 +218,188 @@ export const collapseFromFullscreen = (
   });
 };
 
-// ─── Shape / Geometric Transition ────────────────────────────────────────────
+// ─── Fullscreen Codrops Slide Transition ─────────────────────────────────────
 
 /**
- * Runs the diamond-shape transition inspired by Codrops ShapesSlideshow.
- * The shape element should be centered in the viewport and sized to cover it.
+ * Codrops ShapesSlideshow-inspired overlapping slide transition for the Fullscreen project viewer.
  *
- * @param shapeEl       The diamond shape container element (display:none initially)
- * @param onMidpoint    Called when the shape fully covers the screen — update project here
- * @param onComplete    Called when the shape has exited — re-enable UI here
+ * Current and upcoming slides exist simultaneously during the transition.
+ * Wrapper controls vertical translateY and clipPath (aperture contraction/expansion).
+ * Inner media controls opposing translateY (parallax depth).
+ * Text exits at t=0 and upcoming text enters staggered around t=0.9.
+ *
+ * Total duration: ~2.3 seconds.
  */
-export const runShapeTransition = (
-  shapeEl: HTMLElement,
-  onMidpoint: () => void,
-  onComplete: () => void,
+export const runFullscreenSlideTransition = (
+  currentEl: HTMLElement,
+  upcomingEl: HTMLElement,
+  currentInfoEl: HTMLElement | null,
+  upcomingInfoEl: HTMLElement | null,
+  direction: 'next' | 'prev',
+  onMidpoint?: () => void,
+  onComplete?: () => void,
 ): gsap.core.Timeline => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (prefersReduced) {
-    onMidpoint();
-    onComplete();
+    onMidpoint?.();
+    onComplete?.();
     return gsap.timeline();
   }
 
-  gsap.set(shapeEl, { display: 'flex', scale: 0, opacity: 1 });
+  const isNext = direction === 'next';
+
+  // Finding inner media within wrapper
+  const currentMedia = currentEl.querySelector<HTMLElement>('.slide-media') || currentEl;
+  const upcomingMedia = upcomingEl.querySelector<HTMLElement>('.slide-media') || upcomingEl;
+
+  const currentInfoYEnd = isNext ? -20 : 20;
+  const upcomingInfoYStart = isNext ? 20 : -20;
+
+  const clipInitial = 'inset(8% 5% 8% 5% round 0px)';
+  const clipFinal = 'inset(0% 0% 0% 0% round 0px)';
+
+  // Kill existing tweens
+  gsap.killTweensOf([currentEl, currentMedia, upcomingEl, upcomingMedia]);
+  if (currentInfoEl) gsap.killTweensOf(currentInfoEl);
+  if (upcomingInfoEl) gsap.killTweensOf(upcomingInfoEl);
+
+  // Initial States
+  gsap.set(currentEl, {
+    yPercent: 0,
+    clipPath: clipFinal,
+    visibility: 'visible',
+    zIndex: 1,
+  });
+  gsap.set(currentMedia, {
+    yPercent: 0,
+  });
+
+  gsap.set(upcomingEl, {
+    yPercent: isNext ? 100 : -100,
+    clipPath: clipInitial,
+    visibility: 'visible',
+    zIndex: 2,
+  });
+  gsap.set(upcomingMedia, {
+    yPercent: isNext ? -30 : 30,
+  });
+
+  if (currentInfoEl) {
+    gsap.set(currentInfoEl, { opacity: 1, y: 0 });
+  }
+  if (upcomingInfoEl) {
+    gsap.set(upcomingInfoEl, { opacity: 0, y: upcomingInfoYStart });
+  }
 
   const tl = gsap.timeline({
     onComplete: () => {
-      gsap.set(shapeEl, { display: 'none', scale: 0 });
-      onComplete();
+      // Clean reset
+      gsap.set(upcomingEl, {
+        yPercent: 0,
+        clipPath: clipFinal,
+        zIndex: 1,
+      });
+      gsap.set(upcomingMedia, { yPercent: 0 });
+      if (upcomingInfoEl) gsap.set(upcomingInfoEl, { opacity: 1, y: 0 });
+
+      onComplete?.();
     },
   });
 
-  tl.to(shapeEl, {
-    scale: 1,
-    duration: 0.42,
-    ease: 'power3.in',
-    onComplete: onMidpoint,
-  }).to(shapeEl, {
-    scale: 0,
-    duration: 0.42,
-    ease: 'power3.out',
-  });
+  // t=0.00: Current slide exits
+  tl.to(
+    currentEl,
+    {
+      yPercent: isNext ? -100 : 100,
+      clipPath: clipInitial,
+      duration: 1.9,
+      ease: 'power3.inOut',
+    },
+    0,
+  );
+
+  // Opposing parallax on current media
+  tl.to(
+    currentMedia,
+    {
+      yPercent: isNext ? 30 : -30,
+      duration: 1.9,
+      ease: 'power3.inOut',
+    },
+    0,
+  );
+
+  // Current info exits
+  if (currentInfoEl) {
+    tl.to(
+      currentInfoEl,
+      {
+        opacity: 0,
+        y: currentInfoYEnd,
+        duration: 0.6,
+        ease: 'power2.in',
+      },
+      0,
+    );
+  }
+
+  // t=0.10: Upcoming slide enters (overlapping)
+  tl.to(
+    upcomingEl,
+    {
+      yPercent: 0,
+      clipPath: clipFinal,
+      duration: 2.1,
+      ease: 'power3.inOut',
+    },
+    0.1,
+  );
+
+  tl.to(
+    upcomingMedia,
+    {
+      yPercent: 0,
+      duration: 2.1,
+      ease: 'power3.inOut',
+    },
+    0.1,
+  );
+
+  // Midpoint callback around t=1.05s
+  tl.add(() => {
+    onMidpoint?.();
+  }, 1.05);
+
+  // t=0.90: Upcoming info enters with stagger
+  if (upcomingInfoEl) {
+    const infoItems = upcomingInfoEl.querySelectorAll('.stagger-item');
+    if (infoItems.length > 0) {
+      tl.fromTo(
+        infoItems,
+        { opacity: 0, y: upcomingInfoYStart },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: 'power2.out',
+        },
+        0.9,
+      );
+    } else {
+      tl.to(
+        upcomingInfoEl,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power2.out',
+        },
+        0.9,
+      );
+    }
+  }
 
   return tl;
 };
