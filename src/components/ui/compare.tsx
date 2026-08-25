@@ -9,6 +9,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 export interface CompareProps {
@@ -74,12 +75,25 @@ export const Compare: React.FC<CompareProps> = ({
   secondLabel = 'AFTER',
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const video1Ref = useRef<HTMLVideoElement | null>(null);
+  const video2Ref = useRef<HTMLVideoElement | null>(null);
   const [sliderPct, setSliderPct] = useState(initialSliderPercentage);
+  const [isMuted, setIsMuted] = useState(true);
   const isDraggingRef = useRef(false);
 
   useEffect(() => {
     setSliderPct(initialSliderPercentage);
   }, [initialSliderPercentage]);
+
+  const toggleSound = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsMuted((prev) => {
+      const next = !prev;
+      if (video1Ref.current) video1Ref.current.muted = next;
+      if (video2Ref.current) video2Ref.current.muted = next;
+      return next;
+    });
+  }, []);
 
   const getPctFromClientX = useCallback((clientX: number): number => {
     const el = containerRef.current;
@@ -134,14 +148,15 @@ export const Compare: React.FC<CompareProps> = ({
       aria-valuemax={100}
       aria-valuenow={Math.round(sliderPct)}
     >
-      {/* ── First (before) — full width, underneath ── */}
+      {/* ── First (before/primary) — full width, underneath ── */}
       <div className="absolute inset-0">
         {firstImage ? (
           isVideoUrl(firstImage) ? (
             <video
+              ref={video1Ref}
               src={firstImage}
               autoPlay
-              muted
+              muted={isMuted}
               loop
               playsInline
               className={cn('absolute inset-0 w-full h-full object-cover', firstImageClassName)}
@@ -159,7 +174,7 @@ export const Compare: React.FC<CompareProps> = ({
         )}
       </div>
 
-      {/* ── Second (after) — clipped from right ── */}
+      {/* ── Second (after/reveal) — clipped from right ── */}
       <div
         className="absolute inset-0"
         style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
@@ -167,9 +182,10 @@ export const Compare: React.FC<CompareProps> = ({
         {secondImage ? (
           isVideoUrl(secondImage) ? (
             <video
+              ref={video2Ref}
               src={secondImage}
               autoPlay
-              muted
+              muted={isMuted}
               loop
               playsInline
               className={cn('absolute inset-0 w-full h-full object-cover', secondImageClassname)}
@@ -186,6 +202,23 @@ export const Compare: React.FC<CompareProps> = ({
           <SlotPlaceholder label={secondLabel} />
         )}
       </div>
+
+      {/* ── Sound Mute/Unmute Toggle Button ── */}
+      {(isVideoUrl(firstImage) || isVideoUrl(secondImage)) && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          className="absolute bottom-3 right-3 z-30 p-2 rounded-full bg-black/75 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer active:scale-90"
+          aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+          title={isMuted ? 'Click to play sound' : 'Click to mute sound'}
+        >
+          {isMuted ? (
+            <VolumeX className="w-3.5 h-3.5" />
+          ) : (
+            <Volume2 className="w-3.5 h-3.5 text-[#dd0200]" />
+          )}
+        </button>
+      )}
 
       {/* ── Labels (rendered only if non-empty) ── */}
       {firstLabel && (

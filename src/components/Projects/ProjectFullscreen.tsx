@@ -98,10 +98,10 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         </div>
       </div>
 
-      {/* ── Right info panel (compact, dedicated right column) ── */}
+      {/* ── Right info panel (expanded width, shifted closer to video) ── */}
       <div
         ref={infoRef}
-        className="absolute inset-y-0 right-0 w-full md:w-[32%] flex flex-col justify-end md:justify-center px-6 md:px-10 pb-20 md:pb-0 pointer-events-auto z-10"
+        className="absolute inset-y-0 right-0 w-full md:w-[40%] max-w-[640px] flex flex-col justify-end md:justify-center px-6 md:pl-4 md:pr-14 pb-20 md:pb-0 pointer-events-auto z-10"
       >
         <p
           className="stagger-item font-extended text-[#dd0200] uppercase mb-3"
@@ -113,7 +113,7 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         <h2
           className="stagger-item font-display font-black text-white uppercase leading-tight mb-5"
           style={{
-            fontSize: 'clamp(26px, 3.2vw, 50px)',
+            fontSize: 'clamp(28px, 3.6vw, 54px)',
             letterSpacing: '-0.075em',
             fontStretch: '125%',
           }}
@@ -122,14 +122,14 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         </h2>
 
         <p
-          className="stagger-item font-sans text-white/65 leading-[1.65] mb-6"
-          style={{ fontSize: '14px' }}
+          className="stagger-item font-sans text-white/70 leading-[1.7] mb-6 max-w-[480px]"
+          style={{ fontSize: '14.5px' }}
         >
           {project.description}
         </p>
 
         {project.tools && project.tools.length > 0 && (
-          <div className="stagger-item flex flex-wrap gap-2 mb-6">
+          <div className="stagger-item flex flex-wrap gap-2 mb-6 max-w-[480px]">
             {project.tools.map((tool) => (
               <span
                 key={tool}

@@ -110,7 +110,7 @@ export const PROJECTS: Project[] = [
     tools: ['DaVinci Resolve', 'Premiere Pro'],
     preview: '/project videos/Raw3edit (after).webm',
     previewIsVideo: true,
-    before: '/project videos/Raw3edit (after).webm',
+    before: '/project videos/Raw3trail(before).webm',
     beforeIsVideo: true,
     after: '/project videos/Raw3edit (after).webm',
     afterIsVideo: true,
