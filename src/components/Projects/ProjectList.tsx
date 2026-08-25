@@ -48,10 +48,10 @@ export const ProjectList: React.FC<ProjectListProps> = ({
               <button
                 className={[
                   'group w-full text-left py-5 md:py-6',
-                  'border-b border-white/10 last:border-0',
+                  'border-b border-[rgba(217,217,217,0.12)] last:border-0',
                   'transition-opacity duration-300',
-                  'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dd0200]',
-                  isActive ? 'opacity-100' : 'opacity-30',
+                  'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DD0200]',
+                  isActive ? 'opacity-100' : 'opacity-35',
                 ].join(' ')}
                 onMouseEnter={() => {
                   if (!isTouch) onHover(index);
@@ -69,7 +69,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                 <div className="flex items-center justify-between gap-4">
                   {/* Title — fixed size, no layout shift */}
                   <h3
-                    className="font-display font-black uppercase text-white leading-tight"
+                    className="font-display font-black uppercase text-[#D9D9D9] leading-tight"
                     style={{
                       fontSize: 'clamp(22px, 2.6vw, 38px)',
                       letterSpacing: '-0.07em',
@@ -97,7 +97,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                     >
                       <path
                         d="M0 7H94M94 7L86 1M94 7L86 13"
-                        stroke="white"
+                        stroke="#D9D9D9"
                         strokeWidth="1.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -114,10 +114,10 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                   ].join(' ')}
                 >
                   <p
-                    className="font-extended text-white/40 uppercase"
-                    style={{ fontSize: '10px', letterSpacing: '0.18em' }}
+                    className="font-extended uppercase tracking-[0.18em] text-[10px]"
                   >
-                    {project.category}&nbsp;&nbsp;·&nbsp;&nbsp;{project.year}
+                    <span className="text-[#DD0200] font-semibold">{project.category}</span>
+                    <span className="text-[#A99B9A]">&nbsp;&nbsp;·&nbsp;&nbsp;{project.year}</span>
                   </p>
                 </div>
               </button>

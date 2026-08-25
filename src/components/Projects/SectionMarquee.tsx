@@ -28,7 +28,7 @@ const GlyphStar: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   <svg
     viewBox="0 0 40 40"
     className="w-[22px] h-[22px] md:w-[26px] md:h-[26px] flex-shrink-0"
-    style={{ fill: isDark ? 'rgba(255,255,255,0.95)' : '#0B0B0B' }}
+    style={{ fill: isDark ? '#D9D9D9' : '#1A0706' }}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
@@ -36,11 +36,10 @@ const GlyphStar: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   </svg>
 );
 
-const GlyphDiamond: React.FC<{ isDark: boolean }> = ({ isDark }) => (
+const GlyphDiamond: React.FC<{ isDark: boolean }> = () => (
   <svg
     viewBox="0 0 40 40"
-    className="w-[18px] h-[18px] md:w-[22px] md:h-[22px] flex-shrink-0"
-    style={{ fill: isDark ? 'rgba(255,255,255,0.9)' : '#0B0B0B' }}
+    className="w-[18px] h-[18px] md:w-[22px] md:h-[22px] flex-shrink-0 fill-[#DD0200]"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
@@ -52,7 +51,7 @@ const GlyphClover: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   <svg
     viewBox="0 0 40 40"
     className="w-[21px] h-[21px] md:w-[25px] md:h-[25px] flex-shrink-0"
-    style={{ fill: isDark ? 'rgba(255,255,255,0.95)' : '#0B0B0B' }}
+    style={{ fill: isDark ? '#D9D9D9' : '#1A0706' }}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
@@ -79,7 +78,7 @@ const MarqueeItem: React.FC<MarqueeItemProps> = ({ text, theme }) => {
       <span
         className={[
           'font-display font-black uppercase leading-none',
-          isDark ? 'text-white' : 'text-[#0B0B0B]',
+          isDark ? 'text-[#D9D9D9]' : 'text-[#1A0706]',
         ].join(' ')}
         style={{
           fontSize: 'clamp(24px, 3vw, 42px)',
@@ -89,8 +88,8 @@ const MarqueeItem: React.FC<MarqueeItemProps> = ({ text, theme }) => {
       >
         {text}
       </span>
-      {/* Visual cluster: Starburst + Diamond + Clover */}
-      <span className={['flex items-center gap-2.5 md:gap-3 flex-shrink-0', isDark ? 'opacity-95' : 'opacity-90'].join(' ')}>
+      {/* Visual cluster: Starburst + Diamond (Racing Red) + Clover */}
+      <span className="flex items-center gap-2.5 md:gap-3 flex-shrink-0 opacity-95">
         <GlyphStar isDark={isDark} />
         <GlyphDiamond isDark={isDark} />
         <GlyphClover isDark={isDark} />

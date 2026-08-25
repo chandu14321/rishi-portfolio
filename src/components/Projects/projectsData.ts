@@ -66,7 +66,7 @@ export const PROJECTS: Project[] = [
     beforeIsVideo: true,
     after: '/project footage/after/rawedit1(after).webm',
     afterIsVideo: true,
-    accentColor: '#dd0200',
+    accentColor: '#DD0200',
   },
   {
     id: '02',
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     beforeIsVideo: true,
     after: '/project footage/after/ashton hall (after).webm',
     afterIsVideo: true,
-    accentColor: '#1a0706',
+    accentColor: '#55100D',
   },
   {
     id: '03',
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     beforeIsVideo: true,
     after: '/project footage/after/first mg reel after.webm',
     afterIsVideo: true,
-    accentColor: '#55100d',
+    accentColor: '#1A0706',
   },
   {
     id: '04',
@@ -114,6 +114,6 @@ export const PROJECTS: Project[] = [
     beforeIsVideo: true,
     after: '/project footage/after/Raw3edit (after).webm',
     afterIsVideo: true,
-    accentColor: '#0B0B0B',
+    accentColor: '#DD0200',
   },
 ];

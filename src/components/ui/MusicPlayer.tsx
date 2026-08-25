@@ -213,10 +213,10 @@ export function MusicPlayer({
         </div>
 
         {/* Small Play/Pause Indicator Overlay on Hover */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#1A0706]/60 backdrop-blur-xs rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30">
           {isPlaying ? (
             <svg
-              className="w-6 h-6 text-white"
+              className="w-6 h-6 text-[#DD0200]"
               fill="currentColor"
               viewBox="0 0 24 24"
             >
@@ -224,7 +224,7 @@ export function MusicPlayer({
             </svg>
           ) : (
             <svg
-              className="w-6 h-6 text-white"
+              className="w-6 h-6 text-[#DD0200]"
               fill="currentColor"
               viewBox="0 0 24 24"
             >

@@ -38,9 +38,9 @@ export default function App() {
   return (
     <div
       id="portfolio-app-root"
-      className="relative min-h-screen w-full select-none bg-white text-[#0B0B0B]"
+      className="relative min-h-screen w-full select-none bg-[#1A0706] text-[#D9D9D9]"
     >
-      {/* 1. Global Background Grid & Wrinkled Paper Creases (Stretches across all scrolled content) */}
+      {/* 1. Global Background Grid & Paper Texture */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <HeroGrid />
       </div>

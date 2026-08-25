@@ -68,7 +68,7 @@ export const Hero: React.FC = () => {
     <section
       id="hero-master-section"
       ref={containerRef}
-      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-x-hidden bg-white text-[#0B0B0B] px-4 sm:px-8 md:px-16"
+      className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-x-hidden bg-transparent text-[#D9D9D9] px-4 sm:px-8 md:px-16"
     >
       {/* 1. Background Graph Paper Grid & Wrinkled Paper Creases */}
       <div ref={gridRef} className="absolute inset-0">

@@ -40,13 +40,13 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
       {/* Top Header Row: Left: EDITOR / MOTION DESIGNER  |  Right: 2026 (Flush aligned with PORTFOLIO outer edges) */}
       <div
         ref={subtitlesRef as React.Ref<HTMLDivElement>}
-        className="w-full flex items-baseline justify-between mb-0.5 pb-0 px-0 text-[#0B0B0B]"
+        className="w-full flex items-baseline justify-between mb-0.5 pb-0 px-0 text-[#D9D9D9]"
       >
         {/* Left Subtitle aligned with outer edge of P */}
         <div className="flex items-center">
           <h2
             id="hero-role-title"
-            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium uppercase text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[-35px]"
+            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium uppercase text-[#A99B9A] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[-35px]"
           >
             {roleTitle}
           </h2>
@@ -56,7 +56,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
         <div className="flex items-center">
           <span
             id="hero-year-tag"
-            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[35px]"
+            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium text-[#DD0200] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[35px]"
           >
             {year}
           </span>
@@ -66,7 +66,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
       {/* Main Monumental Wordmark: PORTF + [PORTRAIT] + LIO */}
       <div
         id="hero-main-title"
-        className="relative w-full flex items-center justify-center text-[#0B0B0B] mt-[-2px] mb-1"
+        className="relative w-full flex items-center justify-center text-[#D9D9D9] mt-[-2px] mb-1"
       >
         {/* Left Typography Block: PORTF with ultra-tight negative letter spacing */}
         <div
@@ -74,7 +74,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
           className="flex-1 flex justify-end items-center overflow-visible pr-0"
         >
           <h1
-            className="font-display font-black text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[132px] xl:text-[152px] 2xl:text-[164px] leading-[0.82] uppercase flex items-center text-[#0B0B0B]"
+            className="font-display font-black text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[132px] xl:text-[152px] 2xl:text-[164px] leading-[0.82] uppercase flex items-center text-[#D9D9D9]"
             style={{ letterSpacing: "-0.085em" }}
           >
             <span className="char inline-block">P</span>
@@ -112,7 +112,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
           className="flex-1 flex justify-start items-center overflow-visible pl-0"
         >
           <h1
-            className="font-display font-black text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[132px] xl:text-[152px] 2xl:text-[164px] leading-[0.82] uppercase flex items-center text-[#0B0B0B]"
+            className="font-display font-black text-[13.5vw] sm:text-[12vw] md:text-[11vw] lg:text-[132px] xl:text-[152px] 2xl:text-[164px] leading-[0.82] uppercase flex items-center text-[#D9D9D9]"
             style={{ letterSpacing: "-0.085em" }}
           >
             <span className="char inline-block">L</span>

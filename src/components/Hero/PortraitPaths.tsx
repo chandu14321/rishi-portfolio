@@ -64,32 +64,32 @@ export const PortraitPaths: React.FC<PortraitPathsProps> = ({
     <g id="rishi-portrait-svg-composition">
       {/* Base Hair & Head Silhouette with transparent cutouts for face & highlights */}
       <g mask="url(#portrait-hair-mask)">
-        <path d={baseHair} fill="#0B0B0B" />
+        <path d={baseHair} fill="#D9D9D9" />
       </g>
 
       {/* Ear details */}
-      <path d={leftEarLines} fill="#0B0B0B" />
-      <path d={rightEarLines} fill="#0B0B0B" />
+      <path d={leftEarLines} fill="#D9D9D9" />
+      <path d={rightEarLines} fill="#D9D9D9" />
 
       {/* Right Eyebrow (Left Eyebrow is integrated into baseHair) */}
-      <path d={rightEyebrow} fill="#0B0B0B" />
+      <path d={rightEyebrow} fill="#D9D9D9" />
 
       {/* Nose */}
-      <path d={nose} fill="#0B0B0B" />
+      <path d={nose} fill="#D9D9D9" />
 
       {/* Mustache */}
-      <path d={mustache} fill="#0B0B0B" />
+      <path d={mustache} fill="#D9D9D9" />
 
       {/* Left Eye with animated ref */}
       <g ref={leftEyeRef as React.Ref<SVGGElement>} id="left-eye-animated-group">
-        <path d={leftEyeOutline} fill="#0B0B0B" fillRule="evenodd" />
-        <path ref={leftPupilRef} d={leftPupil} fill="#0B0B0B" />
+        <path d={leftEyeOutline} fill="#D9D9D9" fillRule="evenodd" />
+        <path ref={leftPupilRef} d={leftPupil} fill="#D9D9D9" />
       </g>
 
       {/* Right Eye with animated ref */}
       <g ref={rightEyeRef as React.Ref<SVGGElement>} id="right-eye-animated-group">
-        <path d={rightEyeOutline} fill="#0B0B0B" fillRule="evenodd" />
-        <path ref={rightPupilRef} d={rightPupil} fill="#0B0B0B" />
+        <path d={rightEyeOutline} fill="#D9D9D9" fillRule="evenodd" />
+        <path ref={rightPupilRef} d={rightPupil} fill="#D9D9D9" />
       </g>
     </g>
   );

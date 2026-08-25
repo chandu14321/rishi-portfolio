@@ -2,16 +2,20 @@
 
 @layer base {
   :root {
-    --color-coffee-bean: #1a0706;
-    --color-racing-red: #dd0200;
-    --color-black-cherry: #55100d;
-    --color-alabaster: #d9d9d9;
-    --color-paper: #ede8e1;
-    --color-paper-dark: #e2ddd5;
-    --color-ink: #120605;
-    --color-muted: #8f8582;
-    --color-border-dark: #4a2825;
-    --hero-bg: #f3f3f3;
+    /* Brand */
+    --color-racing-red: #DD0200;
+    --color-racing-red-hover: #B90100;
+    --color-racing-red-active: #990000;
+    --color-black-cherry: #55100D;
+    --color-coffee-bean: #1A0706;
+
+    /* Neutral */
+    --color-alabaster-grey: #D9D9D9;
+    --color-text-muted: #A99B9A;
+
+    /* Borders */
+    --color-border-dark: rgba(217, 217, 217, 0.12);
+    --color-border-light: rgba(26, 7, 6, 0.12);
   }
 
   body {
@@ -22,8 +26,8 @@
       "Segoe UI",
       Roboto,
       sans-serif;
-    color: #000000;
-    background-color: #ffffff;
+    color: #D9D9D9;
+    background-color: #1A0706;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -56,38 +60,38 @@
   font-family: "Space Mono", monospace;
 }
 
-/* Architectural Graph Paper Grid with #D7D7D7 lines */
+/* Architectural Graph Paper Grid with subtle neutral lines */
 .bg-graph-grid {
   background-size: 51.2px 51.2px;
   background-position: center center;
   background-image:
-    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
-    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+    linear-gradient(to right, rgba(217, 217, 217, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 217, 217, 0.08) 1px, transparent 1px);
 }
 
 .bg-graph-grid-dense {
   background-size: 38.4px 38.4px;
   background-position: center center;
   background-image:
-    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
-    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+    linear-gradient(to right, rgba(217, 217, 217, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 217, 217, 0.08) 1px, transparent 1px);
 }
 
 .bg-graph-grid-dark {
   background-size: 51.2px 51.2px;
   background-position: center center;
   background-image:
-    linear-gradient(to right, #d7d7d7 1px, transparent 1px),
-    linear-gradient(to bottom, #d7d7d7 1px, transparent 1px);
+    linear-gradient(to right, rgba(217, 217, 217, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 217, 217, 0.08) 1px, transparent 1px);
 }
 
-/* Inverted grid — subtle white lines for black/dark backgrounds */
+/* Inverted grid — subtle Alabaster Grey lines for Coffee Bean background */
 .bg-graph-grid-invert {
   background-size: 51.2px 51.2px;
   background-position: center center;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(217, 217, 217, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 217, 217, 0.09) 1px, transparent 1px);
 }
 
 /* Animated arrow — used in ProjectList active item */

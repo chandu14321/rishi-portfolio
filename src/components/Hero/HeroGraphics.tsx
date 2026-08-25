@@ -22,7 +22,7 @@ export const HeroGraphics: React.FC<HeroGraphicsProps> = ({
       <div className="relative flex items-center justify-center">
         <svg
           viewBox="0 0 40 40"
-          className="w-[42px] h-[42px] sm:w-[48px] sm:h-[48px] md:w-[55px] md:h-[55px] fill-[#0B0B0B]"
+          className="w-[42px] h-[42px] sm:w-[48px] sm:h-[48px] md:w-[55px] md:h-[55px] fill-[#D9D9D9]"
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* Exact 8-pointed star with 4 primary points and 4 secondary diagonal points */}
@@ -38,22 +38,22 @@ export const HeroGraphics: React.FC<HeroGraphicsProps> = ({
         </svg>
       </div>
 
-      {/* 2. 4-Pointed Star Diamond (Scaled down 30%) */}
+      {/* 2. 4-Pointed Star Diamond (Racing Red Accent) */}
       <div className="relative flex items-center justify-center">
         <svg
           viewBox="0 0 40 40"
-          className="w-[37px] h-[37px] sm:w-[42px] sm:h-[42px] md:w-[50px] md:h-[50px] fill-[#0B0B0B]"
+          className="w-[37px] h-[37px] sm:w-[42px] sm:h-[42px] md:w-[50px] md:h-[50px] fill-[#DD0200]"
           xmlns="http://www.w3.org/2000/svg"
         >
           <path d="M20 2 C20 12 28 20 38 20 C28 20 20 28 20 38 C20 28 12 20 2 20 C12 20 20 12 20 2 Z" />
         </svg>
       </div>
 
-      {/* 3. 4-Lobed Clover / Club Glyph (Scaled down 30%) */}
+      {/* 3. 4-Lobed Clover / Club Glyph (Alabaster Grey) */}
       <div className="relative flex items-center justify-center">
         <svg
           viewBox="0 0 40 40"
-          className="w-[42px] h-[42px] sm:w-[48px] sm:h-[48px] md:w-[53px] md:h-[53px] fill-[#0B0B0B]"
+          className="w-[42px] h-[42px] sm:w-[48px] sm:h-[48px] md:w-[53px] md:h-[53px] fill-[#D9D9D9]"
           xmlns="http://www.w3.org/2000/svg"
         >
           {/* 4 circular rounded lobes meeting tightly at center */}

@@ -210,10 +210,10 @@ export const Projects: React.FC = () => {
           aria-hidden="true"
         >
           <span
-            className="font-mono-code text-white/40"
-            style={{ fontSize: '10px', letterSpacing: '0.18em' }}
+            className="font-mono-code text-[10px] tracking-[0.18em]"
           >
-            {PROJECTS[activeIndex]?.id} / {String(PROJECTS.length).padStart(2, '0')}
+            <span className="text-[#DD0200] font-semibold">{PROJECTS[activeIndex]?.id}</span>
+            <span className="text-[#A99B9A]"> / {String(PROJECTS.length).padStart(2, '0')}</span>
           </span>
         </div>
       </div>

@@ -100,14 +100,14 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         className="absolute inset-y-0 right-0 w-full md:w-[40%] max-w-[640px] flex flex-col justify-end md:justify-center px-6 md:pl-4 md:pr-14 pb-20 md:pb-0 pointer-events-auto z-10"
       >
         <p
-          className="stagger-item font-extended text-[#dd0200] uppercase mb-3"
+          className="stagger-item font-extended text-[#DD0200] uppercase mb-3 font-semibold"
           style={{ fontSize: '11px', letterSpacing: '0.18em' }}
         >
           {project.category}
         </p>
 
         <h2
-          className="stagger-item font-display font-black text-white uppercase leading-tight mb-5"
+          className="stagger-item font-display font-black text-[#D9D9D9] uppercase leading-tight mb-5"
           style={{
             fontSize: 'clamp(28px, 3.6vw, 54px)',
             letterSpacing: '-0.075em',
@@ -118,7 +118,7 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         </h2>
 
         <p
-          className="stagger-item font-sans text-white/70 leading-[1.7] mb-6 max-w-[480px]"
+          className="stagger-item font-sans text-[#A99B9A] leading-[1.7] mb-6 max-w-[480px]"
           style={{ fontSize: '14.5px' }}
         >
           {project.description}
@@ -129,7 +129,7 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
             {project.tools.map((tool) => (
               <span
                 key={tool}
-                className="font-mono-code text-white/60 border border-white/15 px-2 py-1"
+                className="font-mono-code text-[#D9D9D9] bg-[#55100D]/30 border border-[rgba(217,217,217,0.12)] px-2 py-1"
                 style={{ fontSize: '9px', letterSpacing: '0.12em' }}
               >
                 {tool}
@@ -363,9 +363,9 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
             onClick={handlePrev}
             disabled={isTransitioning}
             className={[
-              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
+              'font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md',
               'transition-all duration-200',
-              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
+              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]',
             ].join(' ')}
             style={{ fontSize: '11px', letterSpacing: '0.12em' }}
             aria-label="Previous project"
@@ -380,9 +380,9 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
             onClick={handleNext}
             disabled={isTransitioning}
             className={[
-              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
+              'font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md',
               'transition-all duration-200',
-              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
+              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]',
             ].join(' ')}
             style={{ fontSize: '11px', letterSpacing: '0.12em' }}
             aria-label="Next project"
@@ -396,8 +396,8 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
           onClick={handleClose}
           disabled={isTransitioning}
           className={[
-            'font-mono-code text-white border border-white/20 px-3 py-2 bg-black/40 backdrop-blur-sm',
-            'transition-all duration-200 hover:border-white hover:bg-black/60',
+            'font-mono-code text-[#D9D9D9] border border-[rgba(217,217,217,0.12)] px-3 py-2 bg-[#55100D]/70 backdrop-blur-md',
+            'transition-all duration-200 hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]',
             isTransitioning ? 'opacity-30 cursor-not-allowed' : '',
           ].join(' ')}
           style={{ fontSize: '10px', letterSpacing: '0.15em' }}
@@ -415,10 +415,10 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
         ].join(' ')}
       >
         <span
-          className="font-mono-code text-white/40"
-          style={{ fontSize: '10px', letterSpacing: '0.2em' }}
+          className="font-mono-code text-[10px] tracking-[0.2em]"
         >
-          {currentProject?.id} / {String(projects.length).padStart(2, '0')}
+          <span className="text-[#DD0200] font-semibold">{currentProject?.id}</span>
+          <span className="text-[#A99B9A]"> / {String(projects.length).padStart(2, '0')}</span>
         </span>
       </div>
     </div>,
