@@ -36,7 +36,7 @@ import { createPortal } from 'react-dom';
 import {
   expandToFullscreen,
   collapseFromFullscreen,
-  runFullscreenSlideTransition,
+  runDiamondSlideTransition,
   type OriginRect,
 } from '../../lib/animations/projectsAnimations';
 import { Compare } from '../ui/compare';
@@ -72,13 +72,13 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
 }) => {
   return (
     <div className="absolute inset-0 pointer-events-none">
-      {/* ── Left panel: Media wrapper (controls clipPath & translateY) ── */}
+      {/* ── Media wrapper (covers full screen, controls diamond clipPath & diagonal travel) ── */}
       <div
         ref={slideWrapperRef}
-        className="absolute inset-0 md:right-[38%] overflow-hidden pointer-events-auto"
-        style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+        className="absolute inset-0 overflow-hidden pointer-events-auto"
+        style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
       >
-        {/* Inner media (controls opposing parallax) */}
+        {/* Inner media */}
         <div className="slide-media w-full h-full relative">
           <Compare
             firstImage={project.before ?? undefined}
@@ -93,10 +93,10 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         </div>
       </div>
 
-      {/* ── Right info panel ── */}
+      {/* ── Right info overlay panel ── */}
       <div
         ref={infoRef}
-        className="absolute inset-y-0 right-0 w-full md:w-[38%] flex flex-col justify-end md:justify-center px-7 md:px-10 pb-20 md:pb-0 pointer-events-auto"
+        className="absolute inset-y-0 right-0 w-full md:w-[42%] flex flex-col justify-end md:justify-center px-7 md:px-12 pb-20 md:pb-0 pointer-events-auto z-10 md:bg-gradient-to-l md:from-black/80 md:via-black/40 md:to-transparent"
       >
         <p
           className="stagger-item font-extended text-[#dd0200] uppercase mb-3"
@@ -218,7 +218,7 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     });
   }, [originRect, onClose, isTransitioning]);
 
-  // ── Trigger Transition when upcomingIndex is set ──────────────────────────
+  // ── Trigger Vertical Diamond Transition when upcomingIndex is set ─────────
   useEffect(() => {
     if (upcomingIndex === null) return;
 
@@ -237,7 +237,7 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     const direction = transitionDirectionRef.current;
     const targetIndex = upcomingIndex;
 
-    const tl = runFullscreenSlideTransition(
+    const tl = runDiamondSlideTransition(
       currentWrapper,
       upcomingWrapper,
       currentInfo,
@@ -260,29 +260,21 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     };
   }, [upcomingIndex, onIndexChange]);
 
-  // ── Next Project (or close if already last) ───────────────────────────────
+  // ── Next Project ──────────────────────────────────────────────────────────
   const handleNext = useCallback(() => {
-    if (isTransitioning) return;
-    if (fsIndex >= projects.length - 1) {
-      handleClose();
-      return;
-    }
+    if (isTransitioning || fsIndex >= projects.length - 1) return;
     transitionDirectionRef.current = 'next';
     setIsTransitioning(true);
     setUpcomingIndex(fsIndex + 1);
-  }, [fsIndex, isTransitioning, projects.length, handleClose]);
+  }, [fsIndex, isTransitioning, projects.length]);
 
-  // ── Previous Project (or close if project 01) ─────────────────────────────
+  // ── Previous Project ──────────────────────────────────────────────────────
   const handlePrev = useCallback(() => {
-    if (isTransitioning) return;
-    if (fsIndex === 0) {
-      handleClose();
-      return;
-    }
+    if (isTransitioning || fsIndex === 0) return;
     transitionDirectionRef.current = 'prev';
     setIsTransitioning(true);
     setUpcomingIndex(fsIndex - 1);
-  }, [fsIndex, isTransitioning, handleClose]);
+  }, [fsIndex, isTransitioning]);
 
   // ── Keyboard Navigation ───────────────────────────────────────────────────
   useEffect(() => {
@@ -364,37 +356,41 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
           isExpanded ? 'opacity-100' : 'opacity-0 pointer-events-none',
         ].join(' ')}
       >
-        {/* Previous Button */}
-        <button
-          onClick={handlePrev}
-          disabled={isTransitioning}
-          className={[
-            'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
-            'transition-all duration-200',
-            isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
-          ].join(' ')}
-          style={{ fontSize: '11px', letterSpacing: '0.12em' }}
-          aria-label={fsIndex === 0 ? 'Close fullscreen' : 'Previous project'}
-        >
-          {fsIndex === 0 ? '← CLOSE' : '← PREV'}
-        </button>
+        {/* Previous Button — rendered only when not on project 01 */}
+        {fsIndex > 0 && (
+          <button
+            onClick={handlePrev}
+            disabled={isTransitioning}
+            className={[
+              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
+              'transition-all duration-200',
+              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
+            ].join(' ')}
+            style={{ fontSize: '11px', letterSpacing: '0.12em' }}
+            aria-label="Previous project"
+          >
+            ← PREV
+          </button>
+        )}
 
-        {/* Next Button */}
-        <button
-          onClick={handleNext}
-          disabled={isTransitioning}
-          className={[
-            'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
-            'transition-all duration-200',
-            isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
-          ].join(' ')}
-          style={{ fontSize: '11px', letterSpacing: '0.12em' }}
-          aria-label={fsIndex >= projects.length - 1 ? 'Close fullscreen' : 'Next project'}
-        >
-          {fsIndex >= projects.length - 1 ? 'EXIT →' : 'NEXT →'}
-        </button>
+        {/* Next Button — rendered only when not on the last project */}
+        {fsIndex < projects.length - 1 && (
+          <button
+            onClick={handleNext}
+            disabled={isTransitioning}
+            className={[
+              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
+              'transition-all duration-200',
+              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
+            ].join(' ')}
+            style={{ fontSize: '11px', letterSpacing: '0.12em' }}
+            aria-label="Next project"
+          >
+            NEXT →
+          </button>
+        )}
 
-        {/* Close Button — at bottom-right, clear of top-right MusicPlayer */}
+        {/* Single Designated Exit Button */}
         <button
           onClick={handleClose}
           disabled={isTransitioning}

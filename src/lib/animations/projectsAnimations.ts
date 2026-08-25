@@ -218,19 +218,21 @@ export const collapseFromFullscreen = (
   });
 };
 
-// ─── Fullscreen Codrops Slide Transition ─────────────────────────────────────
+// ─── Fullscreen Vertical Diamond Portal Transition ──────────────────────────
 
 /**
- * Codrops ShapesSlideshow-inspired overlapping slide transition for the Fullscreen project viewer.
+ * Vertical Diamond Diagonal Portal Transition.
  *
- * Current and upcoming slides exist simultaneously during the transition.
- * Wrapper controls vertical translateY and clipPath (aperture contraction/expansion).
- * Inner media controls opposing translateY (parallax depth).
- * Text exits at t=0 and upcoming text enters staggered around t=0.9.
+ * Sequence:
+ * 1. Current project contracts into a tall vertical diamond in the center (0.00 → 0.65s)
+ * 2. Current diamond travels diagonally out of the viewport (center → top-right corner) (0.55 → 1.15s)
+ * 3. Upcoming project diamond enters from the bottom-left corner to center (0.95 → 1.55s)
+ * 4. In the center, the diamond expands outward to fill the entire fullscreen (1.55 → 2.30s)
+ * 5. Upcoming info panel enters with subtle stagger (1.90 → 2.50s)
  *
- * Total duration: ~2.3 seconds.
+ * PREV direction: center → bottom-left (exit); top-right → center (entry).
  */
-export const runFullscreenSlideTransition = (
+export const runDiamondSlideTransition = (
   currentEl: HTMLElement,
   upcomingEl: HTMLElement,
   currentInfoEl: HTMLElement | null,
@@ -249,15 +251,20 @@ export const runFullscreenSlideTransition = (
 
   const isNext = direction === 'next';
 
-  // Finding inner media within wrapper
   const currentMedia = currentEl.querySelector<HTMLElement>('.slide-media') || currentEl;
   const upcomingMedia = upcomingEl.querySelector<HTMLElement>('.slide-media') || upcomingEl;
 
-  const currentInfoYEnd = isNext ? -20 : 20;
-  const upcomingInfoYStart = isNext ? 20 : -20;
+  // Tall vertical diamond polygon coordinates
+  const POLYGON_FULL = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+  const POLYGON_DIAMOND = 'polygon(50% 5%, 65% 50%, 50% 95%, 35% 50%)';
 
-  const clipInitial = 'inset(8% 5% 8% 5% round 0px)';
-  const clipFinal = 'inset(0% 0% 0% 0% round 0px)';
+  // Diagonal corner trajectories:
+  // NEXT: Center → Top-Right exit (+120%, -120%); Bottom-Left (-120%, +120%) → Center entry
+  // PREV: Center → Bottom-Left exit (-120%, +120%); Top-Right (+120%, -120%) → Center entry
+  const exitX = isNext ? 120 : -120;
+  const exitY = isNext ? -120 : 120;
+  const enterX = isNext ? -120 : 120;
+  const enterY = isNext ? 120 : -120;
 
   // Kill existing tweens
   gsap.killTweensOf([currentEl, currentMedia, upcomingEl, upcomingMedia]);
@@ -266,126 +273,144 @@ export const runFullscreenSlideTransition = (
 
   // Initial States
   gsap.set(currentEl, {
+    xPercent: 0,
     yPercent: 0,
-    clipPath: clipFinal,
+    clipPath: POLYGON_FULL,
     visibility: 'visible',
-    zIndex: 1,
+    zIndex: 2,
+    opacity: 1,
   });
   gsap.set(currentMedia, {
-    yPercent: 0,
+    scale: 1,
   });
 
   gsap.set(upcomingEl, {
-    yPercent: isNext ? 100 : -100,
-    clipPath: clipInitial,
+    xPercent: enterX,
+    yPercent: enterY,
+    clipPath: POLYGON_DIAMOND,
     visibility: 'visible',
-    zIndex: 2,
+    zIndex: 3,
+    opacity: 1,
   });
   gsap.set(upcomingMedia, {
-    yPercent: isNext ? -30 : 30,
+    scale: 1.05,
   });
 
   if (currentInfoEl) {
     gsap.set(currentInfoEl, { opacity: 1, y: 0 });
   }
   if (upcomingInfoEl) {
-    gsap.set(upcomingInfoEl, { opacity: 0, y: upcomingInfoYStart });
+    gsap.set(upcomingInfoEl, { opacity: 0, y: 20 });
   }
 
   const tl = gsap.timeline({
     onComplete: () => {
       // Clean reset
       gsap.set(upcomingEl, {
+        xPercent: 0,
         yPercent: 0,
-        clipPath: clipFinal,
+        clipPath: POLYGON_FULL,
+        visibility: 'visible',
         zIndex: 1,
+        opacity: 1,
       });
-      gsap.set(upcomingMedia, { yPercent: 0 });
+      gsap.set(upcomingMedia, { scale: 1, xPercent: 0, yPercent: 0 });
       if (upcomingInfoEl) gsap.set(upcomingInfoEl, { opacity: 1, y: 0 });
 
       onComplete?.();
     },
   });
 
-  // t=0.00: Current slide exits
-  tl.to(
-    currentEl,
-    {
-      yPercent: isNext ? -100 : 100,
-      clipPath: clipInitial,
-      duration: 1.9,
-      ease: 'power3.inOut',
-    },
-    0,
-  );
-
-  // Opposing parallax on current media
-  tl.to(
-    currentMedia,
-    {
-      yPercent: isNext ? 30 : -30,
-      duration: 1.9,
-      ease: 'power3.inOut',
-    },
-    0,
-  );
-
-  // Current info exits
+  // ── 1. Current text fades out (0.00 → 0.45s) ──
   if (currentInfoEl) {
     tl.to(
       currentInfoEl,
       {
         opacity: 0,
-        y: currentInfoYEnd,
-        duration: 0.6,
-        ease: 'power2.in',
+        y: -20,
+        duration: 0.45,
+        ease: 'power2.inOut',
       },
       0,
     );
   }
 
-  // t=0.10: Upcoming slide enters (overlapping)
+  // ── 2. Current project contracts into diamond at center (0.00 → 0.65s) ──
+  tl.to(
+    currentEl,
+    {
+      clipPath: POLYGON_DIAMOND,
+      duration: 0.65,
+      ease: 'power3.inOut',
+    },
+    0,
+  );
+
+  // ── 3. Current diamond travels out of viewport (center → corner) (0.55 → 1.15s) ──
+  tl.to(
+    currentEl,
+    {
+      xPercent: exitX,
+      yPercent: exitY,
+      duration: 0.6,
+      ease: 'power2.in',
+    },
+    0.55,
+  );
+
+  // ── 4. Upcoming diamond travels into viewport (opposite corner → center) (0.95 → 1.55s) ──
   tl.to(
     upcomingEl,
     {
+      xPercent: 0,
       yPercent: 0,
-      clipPath: clipFinal,
-      duration: 2.1,
+      duration: 0.6,
+      ease: 'power2.out',
+    },
+    0.95,
+  );
+
+  // Midpoint callback while upcoming diamond is approaching center
+  tl.add(() => {
+    onMidpoint?.();
+  }, 1.25);
+
+  // ── 5. Upcoming project expands from diamond to full screen (1.55 → 2.30s) ──
+  tl.to(
+    upcomingEl,
+    {
+      clipPath: POLYGON_FULL,
+      duration: 0.75,
       ease: 'power3.inOut',
     },
-    0.1,
+    1.55,
   );
 
   tl.to(
     upcomingMedia,
     {
-      yPercent: 0,
-      duration: 2.1,
+      scale: 1,
+      duration: 0.75,
       ease: 'power3.inOut',
     },
-    0.1,
+    1.55,
   );
 
-  // Midpoint callback around t=1.05s
-  tl.add(() => {
-    onMidpoint?.();
-  }, 1.05);
-
-  // t=0.90: Upcoming info enters with stagger
+  // ── 6. Upcoming info enters (1.90 → 2.50s) with stagger ──
   if (upcomingInfoEl) {
     const infoItems = upcomingInfoEl.querySelectorAll('.stagger-item');
     if (infoItems.length > 0) {
       tl.fromTo(
         infoItems,
-        { opacity: 0, y: upcomingInfoYStart },
+        { opacity: 0, y: 20 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.08,
+          duration: 0.6,
+          stagger: 0.07,
           ease: 'power2.out',
         },
-        0.9,
+        1.9,
       );
     } else {
       tl.to(
@@ -393,10 +418,10 @@ export const runFullscreenSlideTransition = (
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.6,
           ease: 'power2.out',
         },
-        0.9,
+        1.9,
       );
     }
   }
