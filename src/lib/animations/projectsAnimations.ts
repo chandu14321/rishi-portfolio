@@ -195,7 +195,8 @@ export const expandToFullscreen = (
 };
 
 /**
- * Collapses the fullscreen overlay back toward the original preview position.
+ * Collapses the fullscreen overlay back toward the original preview position
+ * with a silky smooth scale and opacity transition.
  */
 export const collapseFromFullscreen = (
   overlayEl: HTMLElement,
@@ -203,19 +204,32 @@ export const collapseFromFullscreen = (
   onComplete?: () => void,
 ): void => {
   const { top, left, right, bottom } = targetRect;
-  const r = window.innerWidth - right;
-  const b = window.innerHeight - bottom;
+  const r = Math.max(0, window.innerWidth - right);
+  const b = Math.max(0, window.innerHeight - bottom);
   const endClip = `inset(${top}px ${r}px ${b}px ${left}px)`;
 
-  gsap.to(overlayEl, {
-    clipPath: endClip,
-    duration: 0.75,
-    ease: 'power3.inOut',
+  const tl = gsap.timeline({
     onComplete: () => {
-      gsap.set(overlayEl, { visibility: 'hidden', clipPath: '' });
+      gsap.set(overlayEl, { visibility: 'hidden', clipPath: '', opacity: 1, scale: 1 });
       onComplete?.();
     },
   });
+
+  tl.to(overlayEl, {
+    clipPath: endClip,
+    scale: 0.98,
+    duration: 0.75,
+    ease: 'power3.inOut',
+  })
+  .to(
+    overlayEl,
+    {
+      opacity: 0,
+      duration: 0.25,
+      ease: 'power2.out',
+    },
+    '-=0.25',
+  );
 };
 
 // ─── Fullscreen Vertical Diamond Portal Transition ──────────────────────────

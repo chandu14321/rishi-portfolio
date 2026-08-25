@@ -40,7 +40,6 @@ import {
   type OriginRect,
 } from '../../lib/animations/projectsAnimations';
 import { Compare } from '../ui/compare';
-import { CompareAnnotations } from './CompareAnnotations';
 import { KineticTextReveal } from '../ui/kinetic-text-reveal';
 import type { Project } from './projectsData';
 
@@ -92,9 +91,6 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
             firstLabel=""
             secondLabel=""
           />
-
-          {/* Animated Hand-Drawn Annotation Arrows pointing to Before and After */}
-          <CompareAnnotations />
         </div>
       </div>
 

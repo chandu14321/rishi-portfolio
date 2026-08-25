@@ -89,8 +89,9 @@ export const Compare: React.FC<CompareProps> = ({
     e.stopPropagation();
     setIsMuted((prev) => {
       const next = !prev;
+      // Only the After video (firstImage / video1Ref) plays audio
       if (video1Ref.current) video1Ref.current.muted = next;
-      if (video2Ref.current) video2Ref.current.muted = next;
+      if (video2Ref.current) video2Ref.current.muted = true;
       return next;
     });
   }, []);
@@ -148,7 +149,7 @@ export const Compare: React.FC<CompareProps> = ({
       aria-valuemax={100}
       aria-valuenow={Math.round(sliderPct)}
     >
-      {/* ── First (before/primary) — full width, underneath ── */}
+      {/* ── First (After video/primary) — full width, underneath ── */}
       <div className="absolute inset-0">
         {firstImage ? (
           isVideoUrl(firstImage) ? (
@@ -174,7 +175,7 @@ export const Compare: React.FC<CompareProps> = ({
         )}
       </div>
 
-      {/* ── Second (after/reveal) — clipped from right ── */}
+      {/* ── Second (Before video/reveal) — clipped from right, permanently muted ── */}
       <div
         className="absolute inset-0"
         style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
@@ -185,7 +186,7 @@ export const Compare: React.FC<CompareProps> = ({
               ref={video2Ref}
               src={secondImage}
               autoPlay
-              muted={isMuted}
+              muted={true}
               loop
               playsInline
               className={cn('absolute inset-0 w-full h-full object-cover', secondImageClassname)}

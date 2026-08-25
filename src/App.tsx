@@ -73,7 +73,7 @@ export default function App() {
         {/* Marquee separator: Projects → About (White theme) */}
         <SectionMarquee
           text="ABOUT ME"
-          direction="rtl"
+          direction="ltr"
           speed={10}
           theme="white"
         />

@@ -89,14 +89,14 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                   >
                     <svg
                       className="arrow-animate"
-                      width="28"
+                      width="96"
                       height="14"
-                      viewBox="0 0 28 14"
+                      viewBox="0 0 96 14"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <path
-                        d="M0 7H26M26 7L20 1M26 7L20 13"
+                        d="M0 7H94M94 7L86 1M94 7L86 13"
                         stroke="white"
                         strokeWidth="1.5"
                         strokeLinecap="round"
@@ -125,15 +125,6 @@ export const ProjectList: React.FC<ProjectListProps> = ({
           );
         })}
       </ol>
-
-      {/* ── Scroll hint ── */}
-      <p
-        className="font-mono-code text-white/25 mt-8 hidden md:block"
-        style={{ fontSize: '10px', letterSpacing: '0.15em' }}
-        aria-hidden="true"
-      >
-        SCROLL TO NAVIGATE ↓
-      </p>
     </div>
   );
 };

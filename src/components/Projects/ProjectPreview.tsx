@@ -14,6 +14,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { transitionPreview } from "../../lib/animations/projectsAnimations";
+import { Iphone16Pro } from "../ui/iphone16-pro";
 import type { Project } from "./projectsData";
 
 // ─── Editorial Placeholder ───────────────────────────────────────────────────
@@ -151,7 +152,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full overflow-hidden cursor-pointer"
+      className="relative w-full h-full flex items-center justify-center overflow-visible cursor-pointer group select-none"
       onClick={onClick}
       role="button"
       aria-label="Expand project to fullscreen"
@@ -163,48 +164,65 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
         }
       }}
     >
-      {/* All project previews — stacked, clip-path controlled */}
-      {projects.map((project, i) => (
-        <div
-          key={project.id}
-          ref={(el) => {
-            itemRefs.current[i] = el;
-          }}
-          className="absolute inset-0 flex items-center justify-center"
-          aria-hidden={i !== activeIndex}
+      {/* Container holding the persistent iPhone 16 Pro mockup vertically centered */}
+      <div className="relative flex items-center justify-center my-auto">
+        {/* Persistent iPhone 16 Pro Chassis Frame — nicely sized & vertically centered */}
+        <Iphone16Pro
+          width={300}
+          height={610}
+          finish="black"
+          showIsland={true}
+          showStatusBar={true}
+          shadow={true}
+          glassReflection={true}
+          hoverAnimation={true}
+          screenRadius={44}
+          islandWidth={105}
+          islandHeight={30}
+          className="max-h-[76vh] w-auto drop-shadow-2xl my-auto"
         >
-          {project.preview ? (
-            project.previewIsVideo ? (
-              <div className="relative h-full max-h-full aspect-[9/16] rounded-xl overflow-hidden shadow-xl border border-white/10">
-                <video
-                  ref={(el) => {
-                    videoRefs.current[i] = el;
-                  }}
-                  src={project.preview}
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
+          {/* Inner Screen Media: Stacked project slides with clean fitting */}
+          <div className="relative w-full h-full rounded-[44px] overflow-hidden bg-black p-1.5 flex items-center justify-center">
+            {projects.map((project, i) => (
+              <div
+                key={project.id}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                className="absolute inset-1.5 w-auto h-auto rounded-[38px] overflow-hidden"
+                aria-hidden={i !== activeIndex}
+              >
+                {project.preview ? (
+                  project.previewIsVideo ? (
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[i] = el;
+                      }}
+                      src={project.preview}
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-full object-cover rounded-[38px]"
+                    />
+                  ) : (
+                    <img
+                      src={project.preview}
+                      alt={project.title}
+                      className="w-full h-full object-cover rounded-[38px]"
+                      draggable={false}
+                    />
+                  )
+                ) : (
+                  <ProjectPlaceholder
+                    project={project}
+                    isActive={i === activeIndex}
+                  />
+                )}
               </div>
-            ) : (
-              <div className="relative h-full max-h-full aspect-[9/16] rounded-xl overflow-hidden shadow-xl border border-white/10">
-                <img
-                  src={project.preview}
-                  alt={project.title}
-                  className="w-full h-full object-cover"
-                  draggable={false}
-                />
-              </div>
-            )
-          ) : (
-            <ProjectPlaceholder
-              project={project}
-              isActive={i === activeIndex}
-            />
-          )}
-        </div>
-      ))}
+            ))}
+          </div>
+        </Iphone16Pro>
+      </div>
     </div>
   );
 };
