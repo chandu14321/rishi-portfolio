@@ -156,9 +156,10 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
 
   // Active project index
   const [fsIndex, setFsIndex] = useState(startIndex);
-  // Target index for upcoming transition
-  const [upcomingIndex, setUpcomingIndex] = useState<number | null>(null);
-  const transitionDirectionRef = useRef<'next' | 'prev'>('next');
+  // Slot state: slotA and slotB hold the project data for each slot
+  const [slotA, setSlotA] = useState<Project | null>(projects[startIndex] ?? null);
+  const [slotB, setSlotB] = useState<Project | null>(null);
+  const [activeSlot, setActiveSlot] = useState<'A' | 'B'>('A');
 
   // Animation lock
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -166,19 +167,22 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const isClosingRef = useRef(false);
 
-  // Slide element references
-  const currentSlideWrapperRef = useRef<HTMLDivElement | null>(null);
-  const upcomingSlideWrapperRef = useRef<HTMLDivElement | null>(null);
-  const currentInfoRef = useRef<HTMLDivElement | null>(null);
-  const upcomingInfoRef = useRef<HTMLDivElement | null>(null);
+  // Slide element references for Slot A and Slot B
+  const wrapperRefA = useRef<HTMLDivElement | null>(null);
+  const wrapperRefB = useRef<HTMLDivElement | null>(null);
+  const infoRefA = useRef<HTMLDivElement | null>(null);
+  const infoRefB = useRef<HTMLDivElement | null>(null);
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
-  // ── Sync fsIndex on fresh open ───────────────────────────────────────────
+  // ── Sync fsIndex & slots on fresh open ───────────────────────────────────
   useEffect(() => {
     setFsIndex(startIndex);
-    setUpcomingIndex(null);
+    setSlotA(projects[startIndex] ?? null);
+    setSlotB(null);
+    setActiveSlot('A');
     setIsExpanded(false);
     isClosingRef.current = false;
-  }, [startIndex, isOpen]);
+  }, [startIndex, isOpen, projects]);
 
   // ── Expansion animation when isOpen becomes true ──────────────────────────
   useEffect(() => {
@@ -219,63 +223,100 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     });
   }, [originRect, onClose, isTransitioning]);
 
-  // ── Trigger Vertical Diamond Transition when upcomingIndex is set ─────────
-  useEffect(() => {
-    if (upcomingIndex === null) return;
+  // ── Seamless Slot-Based Diamond Transition ────────────────────────────────
+  const startTransition = useCallback(
+    (targetIndex: number, direction: 'next' | 'prev') => {
+      if (isTransitioning) return;
+      const targetProject = projects[targetIndex];
+      if (!targetProject) return;
 
-    const currentWrapper = currentSlideWrapperRef.current;
-    const upcomingWrapper = upcomingSlideWrapperRef.current;
-    const currentInfo = currentInfoRef.current;
-    const upcomingInfo = upcomingInfoRef.current;
+      setIsTransitioning(true);
+      if (activeTimelineRef.current) activeTimelineRef.current.kill();
 
-    if (!currentWrapper || !upcomingWrapper) {
-      setFsIndex(upcomingIndex);
-      setUpcomingIndex(null);
-      setIsTransitioning(false);
-      return;
-    }
+      if (activeSlot === 'A') {
+        // Mount incoming into Slot B
+        setSlotB(targetProject);
+        requestAnimationFrame(() => {
+          const currentWrapper = wrapperRefA.current;
+          const upcomingWrapper = wrapperRefB.current;
+          const currentInfo = infoRefA.current;
+          const upcomingInfo = infoRefB.current;
 
-    const direction = transitionDirectionRef.current;
-    const targetIndex = upcomingIndex;
+          if (!currentWrapper || !upcomingWrapper) {
+            setFsIndex(targetIndex);
+            setActiveSlot('B');
+            setSlotA(null);
+            setIsTransitioning(false);
+            return;
+          }
 
-    const tl = runDiamondSlideTransition(
-      currentWrapper,
-      upcomingWrapper,
-      currentInfo,
-      upcomingInfo,
-      direction,
-      () => {
-        // Midpoint: logical active index sync
-        onIndexChange(targetIndex);
-      },
-      () => {
-        // Complete: clean state update
-        setFsIndex(targetIndex);
-        setUpcomingIndex(null);
-        setIsTransitioning(false);
-      },
-    );
+          activeTimelineRef.current = runDiamondSlideTransition(
+            currentWrapper,
+            upcomingWrapper,
+            currentInfo,
+            upcomingInfo,
+            direction,
+            () => {
+              onIndexChange(targetIndex);
+            },
+            () => {
+              setFsIndex(targetIndex);
+              setActiveSlot('B');
+              setSlotA(null);
+              setIsTransitioning(false);
+            },
+          );
+        });
+      } else {
+        // Mount incoming into Slot A
+        setSlotA(targetProject);
+        requestAnimationFrame(() => {
+          const currentWrapper = wrapperRefB.current;
+          const upcomingWrapper = wrapperRefA.current;
+          const currentInfo = infoRefB.current;
+          const upcomingInfo = infoRefA.current;
 
-    return () => {
-      tl.kill();
-    };
-  }, [upcomingIndex, onIndexChange]);
+          if (!currentWrapper || !upcomingWrapper) {
+            setFsIndex(targetIndex);
+            setActiveSlot('A');
+            setSlotB(null);
+            setIsTransitioning(false);
+            return;
+          }
+
+          activeTimelineRef.current = runDiamondSlideTransition(
+            currentWrapper,
+            upcomingWrapper,
+            currentInfo,
+            upcomingInfo,
+            direction,
+            () => {
+              onIndexChange(targetIndex);
+            },
+            () => {
+              setFsIndex(targetIndex);
+              setActiveSlot('A');
+              setSlotB(null);
+              setIsTransitioning(false);
+            },
+          );
+        });
+      }
+    },
+    [activeSlot, isTransitioning, projects, onIndexChange],
+  );
 
   // ── Next Project ──────────────────────────────────────────────────────────
   const handleNext = useCallback(() => {
     if (isTransitioning || fsIndex >= projects.length - 1) return;
-    transitionDirectionRef.current = 'next';
-    setIsTransitioning(true);
-    setUpcomingIndex(fsIndex + 1);
-  }, [fsIndex, isTransitioning, projects.length]);
+    startTransition(fsIndex + 1, 'next');
+  }, [fsIndex, isTransitioning, projects.length, startTransition]);
 
   // ── Previous Project ──────────────────────────────────────────────────────
   const handlePrev = useCallback(() => {
     if (isTransitioning || fsIndex === 0) return;
-    transitionDirectionRef.current = 'prev';
-    setIsTransitioning(true);
-    setUpcomingIndex(fsIndex - 1);
-  }, [fsIndex, isTransitioning]);
+    startTransition(fsIndex - 1, 'prev');
+  }, [fsIndex, isTransitioning, startTransition]);
 
   // ── Keyboard Navigation ───────────────────────────────────────────────────
   useEffect(() => {
@@ -291,8 +332,14 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, handleClose, handleNext, handlePrev]);
 
-  const currentProject = projects[fsIndex];
-  const upcomingProject = upcomingIndex !== null ? projects[upcomingIndex] : null;
+  // Clean up animation on unmount
+  useEffect(() => {
+    return () => {
+      activeTimelineRef.current?.kill();
+    };
+  }, []);
+
+  const currentProject = projects[fsIndex] ?? (activeSlot === 'A' ? slotA : slotB);
 
   // ── Portal ────────────────────────────────────────────────────────────────
   return createPortal(
@@ -313,37 +360,37 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
       />
       <div className="absolute inset-0 bg-graph-grid-invert mix-blend-screen pointer-events-none" />
 
-      {/* ── Overlapping Slides ── */}
+      {/* ── Overlapping Slides in Slot A and Slot B ── */}
       <div
         className={[
           'absolute inset-0 transition-opacity duration-300',
           isExpanded ? 'opacity-100' : 'opacity-0',
         ].join(' ')}
       >
-        {/* Current Slide */}
-        {currentProject && (
+        {/* Slot A */}
+        {slotA && (
           <ProjectSlide
-            key={`slide-current-${currentProject.id}`}
-            project={currentProject}
+            key={slotA.id}
+            project={slotA}
             slideWrapperRef={(el) => {
-              currentSlideWrapperRef.current = el;
+              wrapperRefA.current = el;
             }}
             infoRef={(el) => {
-              currentInfoRef.current = el;
+              infoRefA.current = el;
             }}
           />
         )}
 
-        {/* Upcoming Slide (rendered simultaneously during transition) */}
-        {upcomingProject && (
+        {/* Slot B */}
+        {slotB && (
           <ProjectSlide
-            key={`slide-upcoming-${upcomingProject.id}`}
-            project={upcomingProject}
+            key={slotB.id}
+            project={slotB}
             slideWrapperRef={(el) => {
-              upcomingSlideWrapperRef.current = el;
+              wrapperRefB.current = el;
             }}
             infoRef={(el) => {
-              upcomingInfoRef.current = el;
+              infoRefB.current = el;
             }}
           />
         )}
