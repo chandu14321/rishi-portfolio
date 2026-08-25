@@ -63,15 +63,13 @@ export const About: React.FC = () => {
             <div className="w-10 h-10 border-b-2 border-l-2 border-zinc-300/40 absolute bottom-6 left-6 pointer-events-none" />
             <div className="w-10 h-10 border-b-2 border-r-2 border-zinc-300/40 absolute bottom-6 right-6 pointer-events-none" />
 
-            {/* Center Focus Reticle */}
-            <div className="w-6 h-6 border border-zinc-300/40 rounded-full flex items-center justify-center">
-              <div className="w-1 h-1 bg-zinc-300/40 rounded-full" />
-            </div>
-
-            {/* Placeholder Text */}
-            <span className="text-[10px] tracking-[0.2em] font-medium text-zinc-400 mt-4 uppercase">
-              Portrait crop
-            </span>
+            {/* Portrait Photo — blended with bg grid */}
+            <img
+              src="/assets/portrait.png"
+              alt="Rishi Charan portrait"
+              className="absolute inset-0 w-full h-full object-contain object-bottom z-[1] mix-blend-multiply opacity-[0.78]"
+              draggable={false}
+            />
           </div>
         </div>
 
@@ -80,15 +78,15 @@ export const About: React.FC = () => {
 
         {/* ── Column 2: Bio Text & Education ── */}
         {/* Width: 6.5 boxes = 332.8px */}
-        <div className="w-full md:w-1/2 xl:w-[560px] flex-shrink-0 flex flex-col justify-start text-[#111111] mb-12 xl:mb-0">
+        <div className="w-full md:w-1/2 xl:w-[560px] flex-shrink-0 flex flex-col justify-start text-[#111111] mb-12 xl:mb-0 -translate-y-[-40px]">
           {/* HELLO — 112px / 900 / 0.88 / -0.04em */}
-          <h1 className="font-display font-black text-[56px] md:text-[80px] lg:text-[112px] leading-[0.88] uppercase tracking-[-0.04em] text-[#111111]">
+          <h1 className="font-display font-black text-[56px] md:text-[80px] lg:text-[112px] leading-[0.88] uppercase tracking-[-0.04em] text-[#111111] -translate-x-[10px] ">
             Hello
           </h1>
 
           {/* INTRO / NAME — 18px / 600 / 1.25 */}
           <h3
-            className="font-sans font-semibold leading-[1.25] text-[#111111] mt-5 pl-0 ml-0"
+            className="font-display font-bold  leading-[1.25] text-[#111111] mt-5 pl-0 ml-0"
             style={{ fontSize: "18px" }}
           >
             Hi, I'm Rishi Charan.
@@ -103,14 +101,14 @@ export const About: React.FC = () => {
               Creating has never felt like a hobby to me. It's just how I
               process the world.
             </p>
-            <p>
+            <p className="mt-5">
               I've always been drawn to ideas that are a little different —
               things that make you pause for a second, look twice, or think a
               little deeper. That's probably why I enjoy everything from
               branding and photography to music, drawing, filmmaking, and
               reading. They all tell stories in their own way.
             </p>
-            <p>
+            <p className="mt-5">
               Right now I'm studying Video Editing &amp; Motion Design in India
               while working with people and brands that trust me to bring their
               ideas to life.
@@ -125,13 +123,16 @@ export const About: React.FC = () => {
             <div className="py-1 pl-0 border-l-0">
               {/* DEGREE — 17px / 600 / 1.25 */}
               <h4
-                className="font-sans font-semibold leading-[1.25] text-[#111111] pl-0 ml-0"
+                className="font-display font-bold leading-[1.25]  text-[#111111] pl-0 ml-0"
                 style={{ fontSize: "17px" }}
               >
                 Bachelor of Design in Graphic Design
               </h4>
               {/* SECONDARY — 16px / 400 / 1.25 */}
-              <p className="font-sans font-normal text-[16px] leading-[1.25] text-[#5F6368] mt-1 pl-0 ml-0">
+              <p
+                className="font-sans font-normal text-[16px] leading-[1.25] 
+               mt-3 pl-0 ml-0"
+              >
                 Lovely Professional University | 2024 - 2028
               </p>
             </div>
@@ -201,32 +202,32 @@ export const About: React.FC = () => {
             <div className="space-y-6 py-1 pl-0 ml-0">
               {/* Experience Item 1 — date/title/secondary all share the same left edge */}
               <div className="w-full">
-                <span className="font-sans font-semibold text-[16px] leading-[1.2] text-[#111111] block">
+                <span className="font-display font-bold  text-[22px] leading-[1.2] text-[#111111] block">
                   2023 - Present
                 </span>
                 <h4
-                  className="font-sans font-semibold text-[17px] leading-[1.25] text-[#111111] mt-0.5"
-                  style={{ fontSize: "17px" }}
+                  className="font-display text-[12px] leading-[1.25] text-[#111111] mt-3"
+                  style={{ fontSize: "16px" }}
                 >
                   Video Editor &amp; Motion Designer
                 </h4>
-                <p className="font-sans font-normal text-[16px] leading-[1.25] text-[#5F6368]">
+                <p className="font-sans font-normal text-[16px] leading-[1.25]  mt-3">
                   (Freelance)
                 </p>
               </div>
 
               {/* Experience Item 2 — date/title/secondary all share the same left edge */}
               <div className="w-full">
-                <span className="font-sans font-semibold text-[16px] leading-[1.2] text-[#111111] block">
+                <span className="font-display font-bold text-[22px] leading-[1.2]  text-[#111111] block">
                   2024 - 2025
                 </span>
                 <h4
-                  className="font-sans font-semibold text-[17px] leading-[1.25] text-[#111111] mt-0.5"
+                  className="font-display font-black text-[16px] leading-[1.25] text-[#111111] mt-3"
                   style={{ fontSize: "17px" }}
                 >
                   Lead Motion Designer &amp; VFX Artist
                 </h4>
-                <p className="font-sans font-normal text-[16px] leading-[1.25] text-[#5F6368]">
+                <p className="font-sans font-normal text-[16px] leading-[1.25] mt-3">
                   Macbease Inc
                 </p>
               </div>

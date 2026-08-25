@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef } from 'react';
-import { Expo, gsap, Power1, Quint } from 'gsap';
+import React, { useEffect, useRef } from "react";
+import { Expo, gsap, Power1, Quint } from "gsap";
 
 export interface ImageTrailProps {
   images: string[];
@@ -21,7 +21,7 @@ export function ImageTrail({
   imageHeight = 64,
   threshold = 45,
   duration = 1.4,
-  className = '',
+  className = "",
 }: ImageTrailProps) {
   const contentRef = useRef<HTMLDivElement | null>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
@@ -35,7 +35,9 @@ export function ImageTrail({
 
   useEffect(() => {
     if (contentRef.current) {
-      imagesRef.current = Array.from(contentRef.current.querySelectorAll('img'));
+      imagesRef.current = Array.from(
+        contentRef.current.querySelectorAll("img"),
+      );
     }
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -60,8 +62,8 @@ export function ImageTrail({
       return;
     }
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('resize', calcParentSize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("resize", calcParentSize);
 
     const lerp = (a: number, b: number, n: number) => (1 - n) * a + n * b;
 
@@ -100,7 +102,7 @@ export function ImageTrail({
             ease: Power1.easeOut,
             opacity: 0,
           },
-          duration - 0.9 > 0 ? duration - 0.9 : 0.3
+          duration - 0.9 > 0 ? duration - 0.9 : 0.3,
         )
         .to(
           img,
@@ -109,7 +111,7 @@ export function ImageTrail({
             ease: Quint.easeInOut,
             y: `+=${Math.min(parentSize.current.height * 0.3, 140) + rect.height / 2}`,
           },
-          duration - 0.9 > 0 ? duration - 0.9 : 0.3
+          duration - 0.9 > 0 ? duration - 0.9 : 0.3,
         );
     };
 
@@ -119,18 +121,19 @@ export function ImageTrail({
       cacheMousePos.current.x = lerp(
         cacheMousePos.current.x,
         mousePos.current.x,
-        0.15
+        0.15,
       );
       cacheMousePos.current.y = lerp(
         cacheMousePos.current.y,
         mousePos.current.y,
-        0.15
+        0.15,
       );
 
       if (distance > threshold) {
         showNextImage();
         zIndexVal.current += 1;
-        imgPosition.current = (imgPosition.current + 1) % imagesRef.current.length;
+        imgPosition.current =
+          (imgPosition.current + 1) % imagesRef.current.length;
         lastMousePos.current = { ...mousePos.current };
       }
 
@@ -140,8 +143,8 @@ export function ImageTrail({
     animFrameId.current = requestAnimationFrame(renderImages);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', calcParentSize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", calcParentSize);
       if (animFrameId.current) {
         cancelAnimationFrame(animFrameId.current);
       }
@@ -153,8 +156,8 @@ export function ImageTrail({
       ref={contentRef}
       style={
         {
-          '--image-width': `${imageWidth}px`,
-          '--image-height': `${imageHeight}px`,
+          "--image-width": `${imageWidth}px`,
+          "--image-height": `${imageHeight}px`,
         } as React.CSSProperties
       }
       className={`absolute inset-0 pointer-events-none z-30 overflow-hidden ${className}`}
