@@ -26,22 +26,17 @@
  *   - Navigation is strictly locked while a transition is running.
  */
 
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
-import { createPortal } from 'react-dom';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   expandToFullscreen,
   collapseFromFullscreen,
   runDiamondSlideTransition,
   type OriginRect,
-} from '../../lib/animations/projectsAnimations';
-import { Compare } from '../ui/compare';
-import { KineticTextReveal } from '../ui/kinetic-text-reveal';
-import type { Project } from './projectsData';
+} from "../../lib/animations/projectsAnimations";
+import { Compare } from "../ui/compare";
+import { KineticTextReveal } from "../ui/kinetic-text-reveal";
+import type { Project } from "./projectsData";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -77,7 +72,7 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
       <div
         ref={slideWrapperRef}
         className="absolute inset-0 md:right-[32%] overflow-hidden pointer-events-auto p-4 md:p-6 flex items-center justify-center"
-        style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
+        style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" }}
       >
         {/* Inner media — Instagram Reel 9:16 aspect ratio container (wider & taller) */}
         <div className="slide-media relative flex items-center justify-center h-full max-h-[90vh] aspect-[9/16] rounded-2xl overflow-visible shadow-2xl border border-white/15 bg-black/40">
@@ -100,26 +95,26 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         className="absolute inset-y-0 right-0 w-full md:w-[40%] max-w-[640px] flex flex-col justify-end md:justify-center px-6 md:pl-4 md:pr-14 pb-20 md:pb-0 pointer-events-auto z-10"
       >
         <p
-          className="stagger-item font-extended text-[#dd0200] uppercase mb-3"
-          style={{ fontSize: '11px', letterSpacing: '0.18em' }}
+          className="stagger-item font-extended text-[#DD0200] uppercase mb-3 font-semibold"
+          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
         >
           {project.category}
         </p>
 
         <h2
-          className="stagger-item font-display font-black text-white uppercase leading-tight mb-5"
+          className="stagger-item font-display font-black text-[#D9D9D9] uppercase leading-tight mb-5"
           style={{
-            fontSize: 'clamp(28px, 3.6vw, 54px)',
-            letterSpacing: '-0.075em',
-            fontStretch: '125%',
+            fontSize: "clamp(28px, 3.6vw, 54px)",
+            letterSpacing: "-0.075em",
+            fontStretch: "125%",
           }}
         >
           {project.title}
         </h2>
 
         <p
-          className="stagger-item font-sans text-white/70 leading-[1.7] mb-6 max-w-[480px]"
-          style={{ fontSize: '14.5px' }}
+          className="stagger-item font-sans text-[#A99B9A] leading-[1.7] mb-6 max-w-[480px]"
+          style={{ fontSize: "14.5px" }}
         >
           {project.description}
         </p>
@@ -129,8 +124,8 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
             {project.tools.map((tool) => (
               <span
                 key={tool}
-                className="font-mono-code text-white/60 border border-white/15 px-2 py-1"
-                style={{ fontSize: '9px', letterSpacing: '0.12em' }}
+                className="font-mono-code text-[#D9D9D9] bg-[#55100D]/30 border border-[rgba(217,217,217,0.12)] px-2 py-1"
+                style={{ fontSize: "9px", letterSpacing: "0.12em" }}
               >
                 {tool}
               </span>
@@ -156,9 +151,12 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
 
   // Active project index
   const [fsIndex, setFsIndex] = useState(startIndex);
-  // Target index for upcoming transition
-  const [upcomingIndex, setUpcomingIndex] = useState<number | null>(null);
-  const transitionDirectionRef = useRef<'next' | 'prev'>('next');
+  // Slot state: slotA and slotB hold the project data for each slot
+  const [slotA, setSlotA] = useState<Project | null>(
+    projects[startIndex] ?? null,
+  );
+  const [slotB, setSlotB] = useState<Project | null>(null);
+  const [activeSlot, setActiveSlot] = useState<"A" | "B">("A");
 
   // Animation lock
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -166,19 +164,22 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const isClosingRef = useRef(false);
 
-  // Slide element references
-  const currentSlideWrapperRef = useRef<HTMLDivElement | null>(null);
-  const upcomingSlideWrapperRef = useRef<HTMLDivElement | null>(null);
-  const currentInfoRef = useRef<HTMLDivElement | null>(null);
-  const upcomingInfoRef = useRef<HTMLDivElement | null>(null);
+  // Slide element references for Slot A and Slot B
+  const wrapperRefA = useRef<HTMLDivElement | null>(null);
+  const wrapperRefB = useRef<HTMLDivElement | null>(null);
+  const infoRefA = useRef<HTMLDivElement | null>(null);
+  const infoRefB = useRef<HTMLDivElement | null>(null);
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
 
-  // ── Sync fsIndex on fresh open ───────────────────────────────────────────
+  // ── Sync fsIndex & slots on fresh open ───────────────────────────────────
   useEffect(() => {
     setFsIndex(startIndex);
-    setUpcomingIndex(null);
+    setSlotA(projects[startIndex] ?? null);
+    setSlotB(null);
+    setActiveSlot("A");
     setIsExpanded(false);
     isClosingRef.current = false;
-  }, [startIndex, isOpen]);
+  }, [startIndex, isOpen, projects]);
 
   // ── Expansion animation when isOpen becomes true ──────────────────────────
   useEffect(() => {
@@ -195,10 +196,10 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
   // ── Scroll lock ───────────────────────────────────────────────────────────
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     }
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [isOpen]);
 
@@ -219,90 +220,134 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     });
   }, [originRect, onClose, isTransitioning]);
 
-  // ── Trigger Vertical Diamond Transition when upcomingIndex is set ─────────
-  useEffect(() => {
-    if (upcomingIndex === null) return;
+  // ── Seamless Slot-Based Diamond Transition ────────────────────────────────
+  const startTransition = useCallback(
+    (targetIndex: number, direction: "next" | "prev") => {
+      if (isTransitioning) return;
+      const targetProject = projects[targetIndex];
+      if (!targetProject) return;
 
-    const currentWrapper = currentSlideWrapperRef.current;
-    const upcomingWrapper = upcomingSlideWrapperRef.current;
-    const currentInfo = currentInfoRef.current;
-    const upcomingInfo = upcomingInfoRef.current;
+      setIsTransitioning(true);
+      if (activeTimelineRef.current) activeTimelineRef.current.kill();
 
-    if (!currentWrapper || !upcomingWrapper) {
-      setFsIndex(upcomingIndex);
-      setUpcomingIndex(null);
-      setIsTransitioning(false);
-      return;
-    }
+      if (activeSlot === "A") {
+        // Mount incoming into Slot B
+        setSlotB(targetProject);
+        requestAnimationFrame(() => {
+          const currentWrapper = wrapperRefA.current;
+          const upcomingWrapper = wrapperRefB.current;
+          const currentInfo = infoRefA.current;
+          const upcomingInfo = infoRefB.current;
 
-    const direction = transitionDirectionRef.current;
-    const targetIndex = upcomingIndex;
+          if (!currentWrapper || !upcomingWrapper) {
+            setFsIndex(targetIndex);
+            setActiveSlot("B");
+            setSlotA(null);
+            setIsTransitioning(false);
+            return;
+          }
 
-    const tl = runDiamondSlideTransition(
-      currentWrapper,
-      upcomingWrapper,
-      currentInfo,
-      upcomingInfo,
-      direction,
-      () => {
-        // Midpoint: logical active index sync
-        onIndexChange(targetIndex);
-      },
-      () => {
-        // Complete: clean state update
-        setFsIndex(targetIndex);
-        setUpcomingIndex(null);
-        setIsTransitioning(false);
-      },
-    );
+          activeTimelineRef.current = runDiamondSlideTransition(
+            currentWrapper,
+            upcomingWrapper,
+            currentInfo,
+            upcomingInfo,
+            direction,
+            () => {
+              onIndexChange(targetIndex);
+            },
+            () => {
+              setFsIndex(targetIndex);
+              setActiveSlot("B");
+              setSlotA(null);
+              setIsTransitioning(false);
+            },
+          );
+        });
+      } else {
+        // Mount incoming into Slot A
+        setSlotA(targetProject);
+        requestAnimationFrame(() => {
+          const currentWrapper = wrapperRefB.current;
+          const upcomingWrapper = wrapperRefA.current;
+          const currentInfo = infoRefB.current;
+          const upcomingInfo = infoRefA.current;
 
-    return () => {
-      tl.kill();
-    };
-  }, [upcomingIndex, onIndexChange]);
+          if (!currentWrapper || !upcomingWrapper) {
+            setFsIndex(targetIndex);
+            setActiveSlot("A");
+            setSlotB(null);
+            setIsTransitioning(false);
+            return;
+          }
+
+          activeTimelineRef.current = runDiamondSlideTransition(
+            currentWrapper,
+            upcomingWrapper,
+            currentInfo,
+            upcomingInfo,
+            direction,
+            () => {
+              onIndexChange(targetIndex);
+            },
+            () => {
+              setFsIndex(targetIndex);
+              setActiveSlot("A");
+              setSlotB(null);
+              setIsTransitioning(false);
+            },
+          );
+        });
+      }
+    },
+    [activeSlot, isTransitioning, projects, onIndexChange],
+  );
 
   // ── Next Project ──────────────────────────────────────────────────────────
   const handleNext = useCallback(() => {
     if (isTransitioning || fsIndex >= projects.length - 1) return;
-    transitionDirectionRef.current = 'next';
-    setIsTransitioning(true);
-    setUpcomingIndex(fsIndex + 1);
-  }, [fsIndex, isTransitioning, projects.length]);
+    startTransition(fsIndex + 1, "next");
+  }, [fsIndex, isTransitioning, projects.length, startTransition]);
 
   // ── Previous Project ──────────────────────────────────────────────────────
   const handlePrev = useCallback(() => {
     if (isTransitioning || fsIndex === 0) return;
-    transitionDirectionRef.current = 'prev';
-    setIsTransitioning(true);
-    setUpcomingIndex(fsIndex - 1);
-  }, [fsIndex, isTransitioning]);
+    startTransition(fsIndex - 1, "prev");
+  }, [fsIndex, isTransitioning, startTransition]);
 
   // ── Keyboard Navigation ───────────────────────────────────────────────────
   useEffect(() => {
     if (!isOpen) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose();
-      else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') handleNext();
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') handlePrev();
+      if (e.key === "Escape") handleClose();
+      else if (e.key === "ArrowRight" || e.key === "ArrowDown") handleNext();
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") handlePrev();
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, handleClose, handleNext, handlePrev]);
 
-  const currentProject = projects[fsIndex];
-  const upcomingProject = upcomingIndex !== null ? projects[upcomingIndex] : null;
+  // Clean up animation on unmount
+  useEffect(() => {
+    return () => {
+      activeTimelineRef.current?.kill();
+    };
+  }, []);
+
+  const currentProject =
+    projects[fsIndex] ?? (activeSlot === "A" ? slotA : slotB);
 
   // ── Portal ────────────────────────────────────────────────────────────────
   return createPortal(
     <div
       ref={overlayRef}
       className="fixed inset-0 overflow-hidden select-none"
-      style={{ zIndex: 46, visibility: 'hidden' }}
+      style={{ zIndex: 46, visibility: "hidden" }}
       role="dialog"
       aria-modal="true"
-      aria-label={`Fullscreen view: ${currentProject?.title ?? ''}`}
+      aria-label={`Fullscreen view: ${currentProject?.title ?? ""}`}
     >
       {/* ── Background: black crumpled paper + inverted grid ── */}
       <img
@@ -313,37 +358,37 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
       />
       <div className="absolute inset-0 bg-graph-grid-invert mix-blend-screen pointer-events-none" />
 
-      {/* ── Overlapping Slides ── */}
+      {/* ── Overlapping Slides in Slot A and Slot B ── */}
       <div
         className={[
-          'absolute inset-0 transition-opacity duration-300',
-          isExpanded ? 'opacity-100' : 'opacity-0',
-        ].join(' ')}
+          "absolute inset-0 transition-opacity duration-300",
+          isExpanded ? "opacity-100" : "opacity-0",
+        ].join(" ")}
       >
-        {/* Current Slide */}
-        {currentProject && (
+        {/* Slot A */}
+        {slotA && (
           <ProjectSlide
-            key={`slide-current-${currentProject.id}`}
-            project={currentProject}
+            key={slotA.id}
+            project={slotA}
             slideWrapperRef={(el) => {
-              currentSlideWrapperRef.current = el;
+              wrapperRefA.current = el;
             }}
             infoRef={(el) => {
-              currentInfoRef.current = el;
+              infoRefA.current = el;
             }}
           />
         )}
 
-        {/* Upcoming Slide (rendered simultaneously during transition) */}
-        {upcomingProject && (
+        {/* Slot B */}
+        {slotB && (
           <ProjectSlide
-            key={`slide-upcoming-${upcomingProject.id}`}
-            project={upcomingProject}
+            key={slotB.id}
+            project={slotB}
             slideWrapperRef={(el) => {
-              upcomingSlideWrapperRef.current = el;
+              wrapperRefB.current = el;
             }}
             infoRef={(el) => {
-              upcomingInfoRef.current = el;
+              infoRefB.current = el;
             }}
           />
         )}
@@ -352,10 +397,10 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
       {/* ── Bottom Controls Bar (Navigation + ESC) ── */}
       <div
         className={[
-          'absolute bottom-6 right-6 md:right-10 z-30 flex items-center gap-4',
-          'transition-opacity duration-300',
-          isExpanded ? 'opacity-100' : 'opacity-0 pointer-events-none',
-        ].join(' ')}
+          "absolute bottom-6 right-6 md:right-10 z-30 flex items-center gap-4",
+          "transition-opacity duration-300",
+          isExpanded ? "opacity-100" : "opacity-0 pointer-events-none",
+        ].join(" ")}
       >
         {/* Previous Button — rendered only when not on project 01 */}
         {fsIndex > 0 && (
@@ -363,11 +408,13 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
             onClick={handlePrev}
             disabled={isTransitioning}
             className={[
-              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
-              'transition-all duration-200',
-              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
-            ].join(' ')}
-            style={{ fontSize: '11px', letterSpacing: '0.12em' }}
+              "font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md",
+              "transition-all duration-200",
+              isTransitioning
+                ? "opacity-30 cursor-not-allowed"
+                : "hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
+            ].join(" ")}
+            style={{ fontSize: "11px", letterSpacing: "0.12em" }}
             aria-label="Previous project"
           >
             ← PREV
@@ -380,11 +427,13 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
             onClick={handleNext}
             disabled={isTransitioning}
             className={[
-              'font-extended text-white uppercase border border-white/20 px-4 py-2 bg-black/40 backdrop-blur-sm',
-              'transition-all duration-200',
-              isTransitioning ? 'opacity-30 cursor-not-allowed' : 'hover:border-white hover:bg-black/60',
-            ].join(' ')}
-            style={{ fontSize: '11px', letterSpacing: '0.12em' }}
+              "font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md",
+              "transition-all duration-200",
+              isTransitioning
+                ? "opacity-30 cursor-not-allowed"
+                : "hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
+            ].join(" ")}
+            style={{ fontSize: "11px", letterSpacing: "0.12em" }}
             aria-label="Next project"
           >
             NEXT →
@@ -396,11 +445,11 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
           onClick={handleClose}
           disabled={isTransitioning}
           className={[
-            'font-mono-code text-white border border-white/20 px-3 py-2 bg-black/40 backdrop-blur-sm',
-            'transition-all duration-200 hover:border-white hover:bg-black/60',
-            isTransitioning ? 'opacity-30 cursor-not-allowed' : '',
-          ].join(' ')}
-          style={{ fontSize: '10px', letterSpacing: '0.15em' }}
+            "font-mono-code text-[#D9D9D9] border border-[rgba(217,217,217,0.12)] px-3 py-2 bg-[#55100D]/70 backdrop-blur-md",
+            "transition-all duration-200 hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
+            isTransitioning ? "opacity-30 cursor-not-allowed" : "",
+          ].join(" ")}
+          style={{ fontSize: "10px", letterSpacing: "0.15em" }}
           aria-label="Close fullscreen"
         >
           ✕ ESC
@@ -410,15 +459,18 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
       {/* ── Top-Left Counter badge ── */}
       <div
         className={[
-          'absolute top-6 left-6 md:left-10 z-20 transition-opacity duration-300 pointer-events-none',
-          isExpanded ? 'opacity-100' : 'opacity-0',
-        ].join(' ')}
+          "absolute top-6 left-6 md:left-10 z-20 transition-opacity duration-300 pointer-events-none",
+          isExpanded ? "opacity-100" : "opacity-0",
+        ].join(" ")}
       >
-        <span
-          className="font-mono-code text-white/40"
-          style={{ fontSize: '10px', letterSpacing: '0.2em' }}
-        >
-          {currentProject?.id} / {String(projects.length).padStart(2, '0')}
+        <span className="font-mono-code text-[10px] tracking-[0.2em]">
+          <span className="text-[#DD0200] font-semibold">
+            {currentProject?.id}
+          </span>
+          <span className="text-[#A99B9A]">
+            {" "}
+            / {String(projects.length).padStart(2, "0")}
+          </span>
         </span>
       </div>
     </div>,
