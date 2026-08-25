@@ -5,6 +5,8 @@
 
 import { Hero } from "./components/Hero/Hero";
 import { About } from "./components/About/About";
+import { Projects } from "./components/Projects/Projects";
+import { SectionMarquee } from "./components/Projects/SectionMarquee";
 import { HeroGrid } from "./components/Hero/HeroGrid";
 import { ImageTrail } from "./components/ui/ImageTrail";
 import { MusicPlayer } from "./components/ui/MusicPlayer";
@@ -54,7 +56,27 @@ export default function App() {
 
       {/* 3. Page Sections Layer */}
       <div className="relative z-10 w-full flex flex-col items-center">
+        {/* Hero — untouched */}
         <Hero />
+
+        {/* Marquee separator: Hero → Projects */}
+        <SectionMarquee
+          text="MOTION DESIGN / VIDEO EDITING"
+          direction="ltr"
+          speed={5}
+        />
+
+        {/* Projects section */}
+        <Projects />
+
+        {/* Marquee separator: Projects → About */}
+        <SectionMarquee
+          text="BRANDING / GRAPHIC DESIGN"
+          direction="rtl"
+          speed={4}
+        />
+
+        {/* About — untouched */}
         <About />
       </div>
 
