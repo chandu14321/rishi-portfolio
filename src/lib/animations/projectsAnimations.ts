@@ -221,16 +221,17 @@ export const collapseFromFullscreen = (
 // ─── Fullscreen Vertical Diamond Portal Transition ──────────────────────────
 
 /**
- * Vertical Diamond Diagonal Portal Transition.
+ * Codrops-calibrated Vertical Diamond Diagonal Portal Transition.
  *
  * Sequence:
- * 1. Current project contracts into a tall vertical diamond in the center (0.00 → 0.65s)
- * 2. Current diamond travels diagonally out of the viewport (center → top-right corner) (0.55 → 1.15s)
- * 3. Upcoming project diamond enters from the bottom-left corner to center (0.95 → 1.55s)
- * 4. In the center, the diamond expands outward to fill the entire fullscreen (1.55 → 2.30s)
- * 5. Upcoming info panel enters with subtle stagger (1.90 → 2.50s)
+ * 1. Current project contracts into a tall vertical diamond (0.00 → 0.85s, ease: expo)
+ * 2. Current text animates out (0.00 → 0.60s, ease: power3.in)
+ * 3. Current slide travels diagonally out to corner (0.40 → 1.10s, ease: expo.inOut)
+ * 4. Upcoming slide enters from opposite corner to center (0.70 → 1.40s, ease: expo)
+ * 5. In center, upcoming slide expands out to full screen (0.90 → 1.80s, ease: expo.inOut)
+ * 6. Upcoming texts cascade in with stagger (1.00 → 1.70s, ease: power3.out)
  *
- * PREV direction: center → bottom-left (exit); top-right → center (entry).
+ * Total duration: ~1.85s
  */
 export const runDiamondSlideTransition = (
   currentEl: HTMLElement,
@@ -254,22 +255,27 @@ export const runDiamondSlideTransition = (
   const currentMedia = currentEl.querySelector<HTMLElement>('.slide-media') || currentEl;
   const upcomingMedia = upcomingEl.querySelector<HTMLElement>('.slide-media') || upcomingEl;
 
-  // Tall vertical diamond polygon coordinates
+  // Tall vertical diamond polygon coordinates from Codrops reference
   const POLYGON_FULL = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
-  const POLYGON_DIAMOND = 'polygon(50% 5%, 65% 50%, 50% 95%, 35% 50%)';
+  const POLYGON_DIAMOND = 'polygon(50% 10%, 60% 50%, 50% 90%, 40% 50%)';
 
   // Diagonal corner trajectories:
-  // NEXT: Center → Top-Right exit (+120%, -120%); Bottom-Left (-120%, +120%) → Center entry
-  // PREV: Center → Bottom-Left exit (-120%, +120%); Top-Right (+120%, -120%) → Center entry
-  const exitX = isNext ? 120 : -120;
-  const exitY = isNext ? -120 : 120;
-  const enterX = isNext ? -120 : 120;
-  const enterY = isNext ? 120 : -120;
+  // NEXT: Center → Top-Right exit (+100%, -100%); Bottom-Left (-100%, +100%) → Center entry
+  // PREV: Center → Bottom-Left exit (-100%, +100%); Top-Right (+100%, -100%) → Center entry
+  const exitX = isNext ? 100 : -100;
+  const exitY = isNext ? -100 : 100;
+  const enterX = isNext ? -100 : 100;
+  const enterY = isNext ? 100 : -100;
 
   // Kill existing tweens
   gsap.killTweensOf([currentEl, currentMedia, upcomingEl, upcomingMedia]);
   if (currentInfoEl) gsap.killTweensOf(currentInfoEl);
   if (upcomingInfoEl) gsap.killTweensOf(upcomingInfoEl);
+
+  const currentItems = currentInfoEl?.querySelectorAll('.stagger-item') || [];
+  const upcomingItems = upcomingInfoEl?.querySelectorAll('.stagger-item') || [];
+  if (currentItems.length) gsap.killTweensOf(currentItems);
+  if (upcomingItems.length) gsap.killTweensOf(upcomingItems);
 
   // Initial States
   gsap.set(currentEl, {
@@ -281,6 +287,8 @@ export const runDiamondSlideTransition = (
     opacity: 1,
   });
   gsap.set(currentMedia, {
+    xPercent: 0,
+    yPercent: 0,
     scale: 1,
   });
 
@@ -293,14 +301,23 @@ export const runDiamondSlideTransition = (
     opacity: 1,
   });
   gsap.set(upcomingMedia, {
-    scale: 1.05,
+    xPercent: -enterX * 0.3,
+    yPercent: -enterY * 0.3,
+    scale: 1,
   });
 
   if (currentInfoEl) {
     gsap.set(currentInfoEl, { opacity: 1, y: 0 });
   }
+  if (currentItems.length) {
+    gsap.set(currentItems, { opacity: 1, y: 0 });
+  }
+
   if (upcomingInfoEl) {
-    gsap.set(upcomingInfoEl, { opacity: 0, y: 20 });
+    gsap.set(upcomingInfoEl, { opacity: 1, y: 0 });
+  }
+  if (upcomingItems.length) {
+    gsap.set(upcomingItems, { opacity: 0, y: isNext ? 28 : -28 });
   }
 
   const tl = gsap.timeline({
@@ -316,114 +333,133 @@ export const runDiamondSlideTransition = (
       });
       gsap.set(upcomingMedia, { scale: 1, xPercent: 0, yPercent: 0 });
       if (upcomingInfoEl) gsap.set(upcomingInfoEl, { opacity: 1, y: 0 });
+      if (upcomingItems.length) gsap.set(upcomingItems, { opacity: 1, y: 0 });
 
       onComplete?.();
     },
   });
 
-  // ── 1. Current text fades out (0.00 → 0.45s) ──
-  if (currentInfoEl) {
+  // ── 1. Animate current slide shape into diamond (t=0.00 → 0.85s) ──
+  tl.to(
+    currentEl,
+    {
+      clipPath: POLYGON_DIAMOND,
+      duration: 0.85,
+      ease: 'expo',
+    },
+    0,
+  );
+
+  // ── 2. Animate current slide text out (t=0.00 → 0.60s) ──
+  if (currentItems.length) {
+    tl.to(
+      currentItems,
+      {
+        opacity: 0,
+        y: isNext ? -24 : 24,
+        duration: 0.55,
+        stagger: isNext ? 0.05 : -0.05,
+        ease: 'power3.in',
+      },
+      0,
+    );
+  } else if (currentInfoEl) {
     tl.to(
       currentInfoEl,
       {
         opacity: 0,
-        y: -20,
-        duration: 0.45,
-        ease: 'power2.inOut',
+        y: isNext ? -24 : 24,
+        duration: 0.55,
+        ease: 'power3.in',
       },
       0,
     );
   }
 
-  // ── 2. Current project contracts into diamond at center (0.00 → 0.65s) ──
-  tl.to(
-    currentEl,
-    {
-      clipPath: POLYGON_DIAMOND,
-      duration: 0.65,
-      ease: 'power3.inOut',
-    },
-    0,
-  );
-
-  // ── 3. Current diamond travels out of viewport (center → corner) (0.55 → 1.15s) ──
+  // ── 3. Move current slide out to corner (t=0.40 → 1.10s) ──
   tl.to(
     currentEl,
     {
       xPercent: exitX,
       yPercent: exitY,
-      duration: 0.6,
-      ease: 'power2.in',
+      duration: 0.7,
+      ease: 'expo.inOut',
     },
-    0.55,
+    0.4,
+  );
+  tl.to(
+    currentMedia,
+    {
+      xPercent: -exitX * 0.3,
+      yPercent: -exitY * 0.3,
+      duration: 0.7,
+      ease: 'expo.inOut',
+    },
+    0.4,
   );
 
-  // ── 4. Upcoming diamond travels into viewport (opposite corner → center) (0.95 → 1.55s) ──
+  // ── 4. Move upcoming slide in from opposite corner (t=0.70 → 1.40s) ──
   tl.to(
     upcomingEl,
     {
       xPercent: 0,
       yPercent: 0,
-      duration: 0.6,
-      ease: 'power2.out',
+      duration: 0.7,
+      ease: 'expo',
     },
-    0.95,
+    0.7,
+  );
+  tl.to(
+    upcomingMedia,
+    {
+      xPercent: 0,
+      yPercent: 0,
+      duration: 0.7,
+      ease: 'expo',
+    },
+    0.7,
   );
 
-  // Midpoint callback while upcoming diamond is approaching center
+  // Midpoint callback (at t=0.85s when upcoming slide is entering)
   tl.add(() => {
     onMidpoint?.();
-  }, 1.25);
+  }, 0.85);
 
-  // ── 5. Upcoming project expands from diamond to full screen (1.55 → 2.30s) ──
+  // ── 5. Animate upcoming slide shape to full viewport (t=0.90 → 1.80s) ──
   tl.to(
     upcomingEl,
     {
       clipPath: POLYGON_FULL,
-      duration: 0.75,
-      ease: 'power3.inOut',
+      duration: 0.9,
+      ease: 'expo.inOut',
     },
-    1.55,
+    0.9,
   );
 
-  tl.to(
-    upcomingMedia,
-    {
-      scale: 1,
-      duration: 0.75,
-      ease: 'power3.inOut',
-    },
-    1.55,
-  );
-
-  // ── 6. Upcoming info enters (1.90 → 2.50s) with stagger ──
-  if (upcomingInfoEl) {
-    const infoItems = upcomingInfoEl.querySelectorAll('.stagger-item');
-    if (infoItems.length > 0) {
-      tl.fromTo(
-        infoItems,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.07,
-          ease: 'power2.out',
-        },
-        1.9,
-      );
-    } else {
-      tl.to(
-        upcomingInfoEl,
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-        },
-        1.9,
-      );
-    }
+  // ── 6. Animate upcoming slide text in with stagger (t=1.00 → 1.70s) ──
+  if (upcomingItems.length) {
+    tl.to(
+      upcomingItems,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: isNext ? 0.08 : -0.08,
+        ease: 'power3.out',
+      },
+      1.0,
+    );
+  } else if (upcomingInfoEl) {
+    tl.to(
+      upcomingInfoEl,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+      },
+      1.0,
+    );
   }
 
   return tl;

@@ -40,6 +40,8 @@ import {
   type OriginRect,
 } from '../../lib/animations/projectsAnimations';
 import { Compare } from '../ui/compare';
+import { CompareAnnotations } from './CompareAnnotations';
+import { KineticTextReveal } from '../ui/kinetic-text-reveal';
 import type { Project } from './projectsData';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -72,31 +74,34 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
 }) => {
   return (
     <div className="absolute inset-0 pointer-events-none">
-      {/* ── Media wrapper (covers full screen, controls diamond clipPath & diagonal travel) ── */}
+      {/* ── Left panel: Media wrapper (expanded stage width, controls diamond clipPath & diagonal travel) ── */}
       <div
         ref={slideWrapperRef}
-        className="absolute inset-0 overflow-hidden pointer-events-auto"
+        className="absolute inset-0 md:right-[32%] overflow-hidden pointer-events-auto p-4 md:p-6 flex items-center justify-center"
         style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
       >
-        {/* Inner media */}
-        <div className="slide-media w-full h-full relative">
+        {/* Inner media — Instagram Reel 9:16 aspect ratio container (wider & taller) */}
+        <div className="slide-media relative flex items-center justify-center h-full max-h-[90vh] aspect-[9/16] rounded-2xl overflow-visible shadow-2xl border border-white/15 bg-black/40">
           <Compare
-            firstImage={project.before ?? undefined}
-            secondImage={project.after ?? undefined}
-            className="w-full h-full"
+            firstImage={project.after ?? undefined}
+            secondImage={project.before ?? undefined}
+            className="w-full h-full rounded-2xl"
             firstImageClassName="object-cover"
             secondImageClassname="object-cover"
             slideMode="hover"
             firstLabel=""
             secondLabel=""
           />
+
+          {/* Animated Hand-Drawn Annotation Arrows pointing to Before and After */}
+          <CompareAnnotations />
         </div>
       </div>
 
-      {/* ── Right info overlay panel ── */}
+      {/* ── Right info panel (compact, dedicated right column) ── */}
       <div
         ref={infoRef}
-        className="absolute inset-y-0 right-0 w-full md:w-[42%] flex flex-col justify-end md:justify-center px-7 md:px-12 pb-20 md:pb-0 pointer-events-auto z-10 md:bg-gradient-to-l md:from-black/80 md:via-black/40 md:to-transparent"
+        className="absolute inset-y-0 right-0 w-full md:w-[32%] flex flex-col justify-end md:justify-center px-6 md:px-10 pb-20 md:pb-0 pointer-events-auto z-10"
       >
         <p
           className="stagger-item font-extended text-[#dd0200] uppercase mb-3"

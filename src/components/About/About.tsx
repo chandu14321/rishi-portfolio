@@ -19,6 +19,7 @@
  */
 
 import React from "react";
+import { KineticTextReveal } from "../ui/kinetic-text-reveal";
 
 // Typography hierarchy:
 // 900 = display headings (HELLO, SKILLS, EXPERIENCE, EDUCATION)
@@ -81,7 +82,14 @@ export const About: React.FC = () => {
         <div className="w-full md:w-1/2 xl:w-[560px] flex-shrink-0 flex flex-col justify-start text-[#111111] mb-12 xl:mb-0 -translate-y-[-40px]">
           {/* HELLO — 112px / 900 / 0.88 / -0.04em */}
           <h1 className="font-display font-black text-[56px] md:text-[80px] lg:text-[112px] leading-[0.88] uppercase tracking-[-0.04em] text-[#111111] -translate-x-[10px] ">
-            Hello
+            <KineticTextReveal
+              text="Hello"
+              splitBy="characters"
+              stagger={0.06}
+              staggerFrom="center"
+              distance={24}
+              direction="up"
+            />
           </h1>
 
           {/* INTRO / NAME — 18px / 600 / 1.25 */}
@@ -89,7 +97,14 @@ export const About: React.FC = () => {
             className="font-display font-bold  leading-[1.25] text-[#111111] mt-5 pl-0 ml-0"
             style={{ fontSize: "18px" }}
           >
-            Hi, I'm Rishi Charan.
+            <KineticTextReveal
+              text="Hi, I'm Rishi Charan."
+              splitBy="words"
+              stagger={0.06}
+              delay={0.15}
+              distance={16}
+              direction="up"
+            />
           </h3>
 
           {/* BODY PARAGRAPHS — 18px / 400 / 1.3 */}
@@ -118,7 +133,13 @@ export const About: React.FC = () => {
           {/* SECTION HEADING: EDUCATION — 50px / 900 / 0.9 / -0.035em */}
           <div className="mt-12 w-full">
             <h2 className="font-display font-black text-[32px] md:text-[40px] lg:text-[50px] leading-[0.9] uppercase tracking-[-0.035em] text-[#111111] mb-4">
-              Education
+              <KineticTextReveal
+                text="Education"
+                splitBy="characters"
+                stagger={0.035}
+                distance={18}
+                direction="up"
+              />
             </h2>
             <div className="py-1 pl-0 border-l-0">
               {/* DEGREE — 17px / 600 / 1.25 */}
@@ -149,7 +170,13 @@ export const About: React.FC = () => {
           <div className="w-full md:w-1/2 xl:w-full flex-shrink-0">
             {/* SECTION HEADING: SKILLS — 50px / 900 / 0.9 / -0.035em */}
             <h2 className="font-display font-black text-[32px] md:text-[40px] lg:text-[50px] leading-[0.9] uppercase tracking-[-0.035em] text-[#111111] mb-[28px]">
-              Skills
+              <KineticTextReveal
+                text="Skills"
+                splitBy="characters"
+                stagger={0.04}
+                distance={18}
+                direction="up"
+              />
             </h2>
 
             {/* Skills Grid — 3 cols of 72px icons with 20px gap = 256px */}
@@ -197,7 +224,13 @@ export const About: React.FC = () => {
           <div className="w-full md:w-1/2 xl:w-full flex-shrink-0 mt-8 md:mt-0 xl:mt-4">
             {/* SECTION HEADING: EXPERIENCE — 50px / 900 / 0.9 / -0.035em */}
             <h2 className="font-display font-black text-[32px] md:text-[40px] lg:text-[50px] leading-[0.9] uppercase tracking-[-0.035em] text-[#111111] mb-5">
-              Experience
+              <KineticTextReveal
+                text="Experience"
+                splitBy="characters"
+                stagger={0.035}
+                distance={18}
+                direction="up"
+              />
             </h2>
             <div className="space-y-6 py-1 pl-0 ml-0">
               {/* Experience Item 1 — date/title/secondary all share the same left edge */}

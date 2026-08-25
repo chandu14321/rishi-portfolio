@@ -170,28 +170,32 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
           ref={(el) => {
             itemRefs.current[i] = el;
           }}
-          className="absolute inset-0"
+          className="absolute inset-0 flex items-center justify-center"
           aria-hidden={i !== activeIndex}
         >
           {project.preview ? (
             project.previewIsVideo ? (
-              <video
-                ref={(el) => {
-                  videoRefs.current[i] = el;
-                }}
-                src={project.preview}
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover"
-              />
+              <div className="relative h-full max-h-full aspect-[9/16] rounded-xl overflow-hidden shadow-xl border border-white/10">
+                <video
+                  ref={(el) => {
+                    videoRefs.current[i] = el;
+                  }}
+                  src={project.preview}
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              </div>
             ) : (
-              <img
-                src={project.preview}
-                alt={project.title}
-                className="absolute inset-0 w-full h-full object-cover"
-                draggable={false}
-              />
+              <div className="relative h-full max-h-full aspect-[9/16] rounded-xl overflow-hidden shadow-xl border border-white/10">
+                <img
+                  src={project.preview}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
+              </div>
             )
           ) : (
             <ProjectPlaceholder

@@ -8,7 +8,7 @@
  * Handles null/undefined images — renders a dark placeholder in that case.
  */
 
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
 
 export interface CompareProps {
@@ -23,6 +23,11 @@ export interface CompareProps {
   firstLabel?: string;
   secondLabel?: string;
 }
+
+const isVideoUrl = (url?: string | null): boolean => {
+  if (!url) return false;
+  return /\.(webm|mp4|mov|ogg|m4v)(\?.*)?$/i.test(url);
+};
 
 // ── Placeholder (used when image src is null) ─────────────────────────────────
 const SlotPlaceholder: React.FC<{ label: string }> = ({ label }) => (
@@ -71,6 +76,10 @@ export const Compare: React.FC<CompareProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [sliderPct, setSliderPct] = useState(initialSliderPercentage);
   const isDraggingRef = useRef(false);
+
+  useEffect(() => {
+    setSliderPct(initialSliderPercentage);
+  }, [initialSliderPercentage]);
 
   const getPctFromClientX = useCallback((clientX: number): number => {
     const el = containerRef.current;
@@ -128,12 +137,23 @@ export const Compare: React.FC<CompareProps> = ({
       {/* ── First (before) — full width, underneath ── */}
       <div className="absolute inset-0">
         {firstImage ? (
-          <img
-            src={firstImage}
-            alt={firstLabel}
-            className={cn('absolute inset-0 w-full h-full object-cover', firstImageClassName)}
-            draggable={false}
-          />
+          isVideoUrl(firstImage) ? (
+            <video
+              src={firstImage}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className={cn('absolute inset-0 w-full h-full object-cover', firstImageClassName)}
+            />
+          ) : (
+            <img
+              src={firstImage}
+              alt={firstLabel}
+              className={cn('absolute inset-0 w-full h-full object-cover', firstImageClassName)}
+              draggable={false}
+            />
+          )
         ) : (
           <SlotPlaceholder label={firstLabel} />
         )}
@@ -145,12 +165,23 @@ export const Compare: React.FC<CompareProps> = ({
         style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
       >
         {secondImage ? (
-          <img
-            src={secondImage}
-            alt={secondLabel}
-            className={cn('absolute inset-0 w-full h-full object-cover', secondImageClassname)}
-            draggable={false}
-          />
+          isVideoUrl(secondImage) ? (
+            <video
+              src={secondImage}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className={cn('absolute inset-0 w-full h-full object-cover', secondImageClassname)}
+            />
+          ) : (
+            <img
+              src={secondImage}
+              alt={secondLabel}
+              className={cn('absolute inset-0 w-full h-full object-cover', secondImageClassname)}
+              draggable={false}
+            />
+          )
         ) : (
           <SlotPlaceholder label={secondLabel} />
         )}
