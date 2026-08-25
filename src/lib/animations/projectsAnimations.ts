@@ -63,9 +63,6 @@ export const createProjectScrollTrigger = (
     };
   }
 
-  // Detect touch/no-hover devices — disable snap on mobile for natural momentum
-  const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-
   let currentIndex = -1;
 
   const st = ScrollTrigger.create({
@@ -75,15 +72,6 @@ export const createProjectScrollTrigger = (
     end: () => `+=${(projectCount - 1) * window.innerHeight}`,
     pin: true,
     pinSpacing: true,
-    // Snap only on non-touch devices — touch devices use natural momentum
-    snap: isTouchDevice
-      ? undefined
-      : {
-          snapTo: 1 / (projectCount - 1),
-          duration: { min: 0.2, max: 0.55 },
-          ease: 'power2.inOut',
-          delay: 0.05,
-        },
     onUpdate: (self) => {
       const newIndex = Math.min(
         Math.round(self.progress * (projectCount - 1)),

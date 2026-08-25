@@ -11,10 +11,16 @@
  * - On index change, old preview wipes out, new preview wipes in.
  */
 
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 import { transitionPreview } from "../../lib/animations/projectsAnimations";
 import { Iphone16Pro } from "../ui/iphone16-pro";
+import { IphoneTextWrap } from "./IphoneTextWrap";
 import type { Project } from "./projectsData";
 
 // ─── Editorial Placeholder ───────────────────────────────────────────────────
@@ -100,6 +106,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
   containerRef,
   onClick,
 }) => {
+  const [isHovered, setIsHovered] = useState(false);
   const prevIndexRef = useRef<number>(activeIndex);
   const itemRefs = useRef<(HTMLDivElement | null)[]>(
     new Array(projects.length).fill(null),
@@ -154,6 +161,8 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
       ref={containerRef}
       className="relative w-full h-full flex items-center justify-center overflow-visible cursor-pointer group select-none"
       onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       role="button"
       aria-label="Expand project to fullscreen"
       tabIndex={0}
@@ -166,6 +175,9 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
     >
       {/* Container holding the persistent iPhone 16 Pro mockup vertically centered */}
       <div className="relative flex items-center justify-center my-auto">
+        {/* Top 3D Kinetic Typography Ring saying TAP TO VIEW on hover */}
+        <IphoneTextWrap isVisible={isHovered} />
+
         {/* Persistent iPhone 16 Pro Chassis Frame — nicely sized & vertically centered */}
         <Iphone16Pro
           width={300}

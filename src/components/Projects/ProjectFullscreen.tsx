@@ -343,7 +343,7 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
   return createPortal(
     <div
       ref={overlayRef}
-      className="fixed inset-0 overflow-hidden select-none"
+      className="fixed inset-0 bg-[#1A0706] overflow-hidden select-none"
       style={{ zIndex: 46, visibility: "hidden" }}
       role="dialog"
       aria-modal="true"
