@@ -83,7 +83,7 @@ export const Iphone16Pro: React.FC<Iphone16ProProps> = ({
       {/* Outer Titanium Chassis Frame */}
       <div
         className={cn(
-          'relative p-[11px] rounded-[56px] shadow-2xl transition-all duration-300',
+          'relative p-2.75 rounded-[56px] shadow-2xl transition-all duration-300',
           finishBorderColors[finish],
           shadow && 'shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(0,0,0,0.5)]',
         )}
@@ -174,7 +174,7 @@ export const Iphone16Pro: React.FC<Iphone16ProProps> = ({
             {/* Glass Lens Glare / Specular Highlight overlay */}
             {glassReflection && (
               <div
-                className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.12]"
+                className="absolute inset-0 pointer-events-none bg-linear-to-tr from-transparent via-white/4 to-white/12"
                 style={{ borderRadius: `${screenRadius}px` }}
               />
             )}

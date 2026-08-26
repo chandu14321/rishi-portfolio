@@ -67,25 +67,31 @@ const ProjectPlaceholder: React.FC<PlaceholderProps> = ({
     <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between z-10">
       <div>
         <p
-          className="font-mono-code uppercase text-white/40"
-          style={{ fontSize: "10px", letterSpacing: "0.18em" }}
+          className="font-mono-code uppercase text-[#DD0200] font-semibold"
+          style={{ fontSize: "11.5px", letterSpacing: "0.18em" }}
         >
           {project.category}
         </p>
         <p
-          className="font-extended text-white mt-1"
-          style={{ fontSize: "13px", letterSpacing: "-0.01em" }}
+          className="font-extended text-white mt-1 font-bold"
+          style={{ fontSize: "14px", letterSpacing: "-0.01em" }}
         >
           {project.title}
         </p>
       </div>
-      <span
-        className="font-mono-code text-white/40"
-        style={{ fontSize: "10px", letterSpacing: "0.12em" }}
-        aria-hidden="true"
-      >
-        {isActive ? "CLICK TO EXPAND →" : ""}
-      </span>
+      {isActive && (
+        <span
+          className="inline-flex items-center gap-1 font-mono-code text-white/80 text-xs tracking-wider"
+          aria-hidden="true"
+        >
+          CLICK TO EXPAND
+          <img
+            src="/sketch/arrow.png"
+            alt=""
+            className="w-3.5 h-3.5 invert object-contain"
+          />
+        </span>
+      )}
     </div>
   </div>
 );

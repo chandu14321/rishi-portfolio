@@ -21,7 +21,7 @@ export const HeroAnnotation: React.FC<HeroAnnotationProps> = ({
       className="relative flex items-center justify-start select-none pt-0 pointer-events-none"
     >
       {/* Hand-Drawn Vector Arrow pointing directly up at the face chin */}
-      <div className="relative w-7 sm:w-8 md:w-9 lg:w-10 h-16 sm:h-18 md:h-20 flex-shrink-0 ">
+      <div className="relative w-7 sm:w-8 md:w-9 lg:w-10 h-16 sm:h-18 md:h-20 shrink-0">
         <svg
           viewBox="0 0 45 75"
           className="w-full h-full overflow-visible"
@@ -59,7 +59,7 @@ export const HeroAnnotation: React.FC<HeroAnnotationProps> = ({
       >
         <svg
           viewBox="0 0 185 40"
-          className="w-[220px] sm:w-[266px] md:w-[311px] lg:w-[356px] h-auto overflow-visible -rotate-1"
+          className="w-55 sm:w-66.5 md:w-77.75 lg:w-89 h-auto overflow-visible -rotate-1"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >

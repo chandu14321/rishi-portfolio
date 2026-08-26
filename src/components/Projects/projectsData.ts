@@ -44,6 +44,8 @@ export interface Project {
    */
   after: string | null;
   afterIsVideo: boolean;
+  /** Optional Instagram reel / post URL */
+  instagramUrl?: string;
   /**
    * Accent color used for placeholder panel styling.
    * Also used as a subtle accent in the fullscreen view.
@@ -59,13 +61,14 @@ export const PROJECTS: Project[] = [
     year: '2025',
     description:
       'A cinematic motion design project exploring rhythm, typography, and visual storytelling through dynamic editing and deliberate color grading.',
-    tools: ['After Effects', 'Premiere Pro', 'Photoshop'],
+    tools: ['After Effects', 'Premiere Pro', 'Lightroom'],
     preview: '/project footage/after/rawedit1(after).webm',
     previewIsVideo: true,
     before: '/project footage/before/Raw1trail(before).webm',
     beforeIsVideo: true,
     after: '/project footage/after/rawedit1(after).webm',
     afterIsVideo: true,
+    instagramUrl: 'https://instagram.com',
     accentColor: '#dd0200',
   },
   {
@@ -75,13 +78,14 @@ export const PROJECTS: Project[] = [
     year: '2025',
     description:
       'An editorial video cut for a lifestyle brand, focusing on pacing, sound design integration, and narrative structure from footage to final export.',
-    tools: ['Premiere Pro', 'DaVinci Resolve', 'After Effects'],
+    tools: ['Premiere Pro', 'After Effects', 'Photoshop'],
     preview: '/project footage/after/ashton hall (after).webm',
     previewIsVideo: true,
     before: '/project footage/after/ashton hall (after).webm',
     beforeIsVideo: true,
     after: '/project footage/after/ashton hall (after).webm',
     afterIsVideo: true,
+    instagramUrl: 'https://instagram.com',
     accentColor: '#1a0706',
   },
   {
@@ -91,13 +95,14 @@ export const PROJECTS: Project[] = [
     year: '2024',
     description:
       'Full brand identity for an emerging creative studio — logo system, color palette definition, type hierarchy, and motion brand guidelines.',
-    tools: ['Illustrator', 'Photoshop', 'After Effects'],
+    tools: ['Illustrator', 'InDesign', 'Photoshop'],
     preview: '/project footage/after/first mg reel after.webm',
     previewIsVideo: true,
     before: '/project footage/after/first mg reel after.webm',
     beforeIsVideo: true,
     after: '/project footage/after/first mg reel after.webm',
     afterIsVideo: true,
+    instagramUrl: 'https://instagram.com',
     accentColor: '#55100d',
   },
   {
@@ -107,13 +112,14 @@ export const PROJECTS: Project[] = [
     year: '2024',
     description:
       'Narrative film color grade from raw log footage — transforming neutral captures into a deliberate visual atmosphere with balanced tonality.',
-    tools: ['DaVinci Resolve', 'Premiere Pro'],
+    tools: ['Lightroom', 'Premiere Pro', 'Photoshop'],
     preview: '/project footage/after/Raw3edit (after).webm',
     previewIsVideo: true,
     before: '/project footage/before/Raw3trail(before).webm',
     beforeIsVideo: true,
     after: '/project footage/after/Raw3edit (after).webm',
     afterIsVideo: true,
+    instagramUrl: 'https://instagram.com',
     accentColor: '#0B0B0B',
   },
 ];

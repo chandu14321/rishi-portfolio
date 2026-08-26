@@ -27,7 +27,7 @@ import { initMarquee } from '../../lib/animations/projectsAnimations';
 const GlyphStar: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   <svg
     viewBox="0 0 40 40"
-    className="w-[22px] h-[22px] md:w-[26px] md:h-[26px] flex-shrink-0"
+    className="w-5.5 h-5.5 md:w-6.5 md:h-6.5 shrink-0"
     style={{ fill: isDark ? 'rgba(255,255,255,0.95)' : '#0B0B0B' }}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
@@ -39,7 +39,7 @@ const GlyphStar: React.FC<{ isDark: boolean }> = ({ isDark }) => (
 const GlyphDiamond: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   <svg
     viewBox="0 0 40 40"
-    className="w-[18px] h-[18px] md:w-[22px] md:h-[22px] flex-shrink-0"
+    className="w-4.5 h-4.5 md:w-5.5 md:h-5.5 shrink-0"
     style={{ fill: isDark ? 'rgba(255,255,255,0.9)' : '#0B0B0B' }}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
@@ -51,7 +51,7 @@ const GlyphDiamond: React.FC<{ isDark: boolean }> = ({ isDark }) => (
 const GlyphClover: React.FC<{ isDark: boolean }> = ({ isDark }) => (
   <svg
     viewBox="0 0 40 40"
-    className="w-[21px] h-[21px] md:w-[25px] md:h-[25px] flex-shrink-0"
+    className="w-5.25 h-5.25 md:w-6.25 md:h-6.25 shrink-0"
     style={{ fill: isDark ? 'rgba(255,255,255,0.95)' : '#0B0B0B' }}
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
@@ -75,7 +75,7 @@ const MarqueeItem: React.FC<MarqueeItemProps> = ({ text, theme }) => {
   const isDark = theme === 'black';
 
   return (
-    <span className="flex items-center gap-6 md:gap-8 flex-shrink-0 px-6 md:px-8">
+    <span className="flex items-center gap-6 md:gap-8 shrink-0 px-6 md:px-8">
       <span
         className={[
           'font-display font-black uppercase leading-none',
@@ -90,7 +90,7 @@ const MarqueeItem: React.FC<MarqueeItemProps> = ({ text, theme }) => {
         {text}
       </span>
       {/* Visual cluster: Starburst + Diamond + Clover */}
-      <span className={['flex items-center gap-2.5 md:gap-3 flex-shrink-0', isDark ? 'opacity-95' : 'opacity-90'].join(' ')}>
+      <span className={['flex items-center gap-2.5 md:gap-3 shrink-0', isDark ? 'opacity-95' : 'opacity-90'].join(' ')}>
         <GlyphStar isDark={isDark} />
         <GlyphDiamond isDark={isDark} />
         <GlyphClover isDark={isDark} />
@@ -170,11 +170,11 @@ export const SectionMarquee: React.FC<SectionMarqueeProps> = ({
       {/* 3. Marquee track */}
       <div
         ref={trackRef}
-        className="relative flex items-center flex-nowrap w-max will-change-transform py-[14px] md:py-[18px]"
+        className="relative flex items-center flex-nowrap w-max will-change-transform py-3.5 md:py-4.5"
         style={{ whiteSpace: 'nowrap' }}
       >
-        <div className="flex items-center flex-shrink-0">{copyContent}</div>
-        <div className="flex items-center flex-shrink-0" aria-hidden="true">
+        <div className="flex items-center shrink-0">{copyContent}</div>
+        <div className="flex items-center shrink-0" aria-hidden="true">
           {copyContent}
         </div>
       </div>

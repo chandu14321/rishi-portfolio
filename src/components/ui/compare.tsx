@@ -9,7 +9,6 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 export interface CompareProps {
@@ -79,7 +78,30 @@ export const Compare: React.FC<CompareProps> = ({
   const video2Ref = useRef<HTMLVideoElement | null>(null);
   const [sliderPct, setSliderPct] = useState(initialSliderPercentage);
   const [isMuted, setIsMuted] = useState(true);
+  const [waveFrame, setWaveFrame] = useState(0);
   const isDraggingRef = useRef(false);
+
+  useEffect(() => {
+    if (isMuted) return;
+    const interval = setInterval(() => {
+      setWaveFrame((prev) => (prev === 0 ? 1 : 0));
+    }, 400);
+    return () => clearInterval(interval);
+  }, [isMuted]);
+
+  // Ensure videos are strictly paused and muted on unmount / media change
+  useEffect(() => {
+    return () => {
+      if (video1Ref.current) {
+        video1Ref.current.muted = true;
+        video1Ref.current.pause();
+      }
+      if (video2Ref.current) {
+        video2Ref.current.muted = true;
+        video2Ref.current.pause();
+      }
+    };
+  }, [firstImage, secondImage]);
 
   useEffect(() => {
     setSliderPct(initialSliderPercentage);
@@ -204,19 +226,39 @@ export const Compare: React.FC<CompareProps> = ({
         )}
       </div>
 
-      {/* ── Sound Mute/Unmute Toggle Button ── */}
+      {/* ── Sound Mute/Unmute Toggle with White Sketch Animated Icons & Glass Circle ── */}
       {(isVideoUrl(firstImage) || isVideoUrl(secondImage)) && (
         <button
           type="button"
           onClick={toggleSound}
-          className="absolute bottom-3 right-3 z-30 p-2 rounded-full bg-black/75 hover:bg-black/90 text-white/80 hover:text-white border border-white/20 backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer active:scale-90"
+          className="absolute bottom-4 right-4 z-30 w-12 h-12 md:w-13 md:h-13 p-2.5 rounded-full bg-black/70 hover:bg-[#DD0200] border border-white/25 backdrop-blur-md shadow-lg transition-all duration-200 cursor-pointer hover:scale-110 active:scale-95 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DD0200] focus-visible:ring-offset-2 focus-visible:ring-offset-black group"
           aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
-          title={isMuted ? 'Click to play sound' : 'Click to mute sound'}
+          title={isMuted ? 'Click to play audio' : 'Click to mute audio'}
         >
           {isMuted ? (
-            <VolumeX className="w-3.5 h-3.5" />
+            <img
+              src="/sketch/audio-muted.png"
+              alt="Muted"
+              className="w-full h-full object-contain drop-shadow-sm"
+            />
           ) : (
-            <Volume2 className="w-3.5 h-3.5 text-[#dd0200]" />
+            <div className="relative w-full h-full flex items-center justify-center">
+              {/* Base Speaker + 1st Wave line (Always steady) */}
+              <img
+                src="/sketch/audio-wave-1.png"
+                alt="Playing Audio"
+                className="w-full h-full object-contain drop-shadow-sm"
+              />
+              {/* 2nd Wave Line (Only the outer line animates) */}
+              <img
+                src="/sketch/speaker-line2.png"
+                alt=""
+                className={[
+                  "absolute inset-0 w-full h-full object-contain drop-shadow-sm transition-all duration-300",
+                  waveFrame === 1 ? "opacity-100 scale-100" : "opacity-0 scale-95",
+                ].join(" ")}
+              />
+            </div>
           )}
         </button>
       )}

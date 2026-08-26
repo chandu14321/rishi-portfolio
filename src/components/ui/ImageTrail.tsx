@@ -165,7 +165,7 @@ export function ImageTrail({
       {images.map((url, index) => (
         <img
           key={index}
-          className="pointer-events-none absolute top-0 left-0 h-[var(--image-height)] w-[var(--image-width)] object-contain opacity-0 will-change-transform select-none"
+          className="pointer-events-none absolute top-0 left-0 h-(--image-height) w-(--image-width) object-contain opacity-0 will-change-transform select-none"
           src={url}
           alt={`trail element ${index + 1}`}
         />

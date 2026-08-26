@@ -94,12 +94,30 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         ref={infoRef}
         className="absolute inset-y-0 right-0 w-full md:w-[40%] max-w-[640px] flex flex-col justify-end md:justify-center px-6 md:pl-4 md:pr-14 pb-20 md:pb-0 pointer-events-auto z-10"
       >
-        <p
-          className="stagger-item font-extended text-[#DD0200] uppercase mb-3 font-semibold"
-          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
-        >
-          {project.category}
-        </p>
+        <div className="stagger-item flex items-center gap-3.5 mb-3">
+          <p className="font-extended text-[#DD0200] uppercase font-semibold text-xs md:text-sm tracking-[0.18em]">
+            {project.category}
+          </p>
+          {project.instagramUrl && (
+            <a
+              href={project.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center justify-center transition-transform duration-200 hover:scale-125 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:scale-110"
+              title="View on Instagram"
+              aria-label="View project on Instagram"
+            >
+              <img
+                src="/sketch/link.png"
+                alt="Instagram Link"
+                className="w-9 h-9 md:w-10 md:h-10 invert object-contain shrink-0 group-hover:rotate-12 transition-transform drop-shadow-md"
+              />
+              <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/90 text-white text-[10px] font-mono-code px-2 py-0.5 rounded border border-white/15 whitespace-nowrap shadow-lg z-30">
+                Instagram
+              </span>
+            </a>
+          )}
+        </div>
 
         <h2
           className="stagger-item font-display font-black text-[#D9D9D9] uppercase leading-tight mb-5"
@@ -113,23 +131,53 @@ const ProjectSlide: React.FC<ProjectSlideProps> = ({
         </h2>
 
         <p
-          className="stagger-item font-sans text-[#A99B9A] leading-[1.7] mb-6 max-w-[480px]"
-          style={{ fontSize: "14.5px" }}
+          className="stagger-item font-sans text-[#D9D9D9]/80 leading-relaxed mb-6 max-w-[480px] text-sm md:text-base font-normal"
         >
           {project.description}
         </p>
 
         {project.tools && project.tools.length > 0 && (
-          <div className="stagger-item flex flex-wrap gap-2 mb-6 max-w-[480px]">
-            {project.tools.map((tool) => (
-              <span
-                key={tool}
-                className="font-mono-code text-[#D9D9D9] bg-[#55100D]/30 border border-[rgba(217,217,217,0.12)] px-2 py-1"
-                style={{ fontSize: "9px", letterSpacing: "0.12em" }}
-              >
-                {tool}
-              </span>
-            ))}
+          <div className="stagger-item flex flex-wrap items-center gap-4 mb-6 max-w-[480px]">
+            {project.tools.map((tool) => {
+              const lower = tool.toLowerCase();
+
+              let iconSrc: string | null = null;
+              if (lower.includes("illustrator") || lower === "ai") iconSrc = "/sketch/ai.png";
+              else if (lower.includes("lightroom") || lower === "lr") iconSrc = "/sketch/lr.png";
+              else if (lower.includes("indesign") || lower === "id") iconSrc = "/sketch/id.png";
+              else if (lower.includes("photoshop") || lower === "ps") iconSrc = "/sketch/ps.png";
+              else if (lower.includes("premiere") || lower === "pr") iconSrc = "/sketch/pr.png";
+              else if (lower.includes("after effects") || lower === "ae") iconSrc = "/sketch/ae.png";
+
+              if (iconSrc) {
+                return (
+                  <div
+                    key={tool}
+                    className="group relative cursor-default"
+                    title={tool}
+                  >
+                    <img
+                      src={iconSrc}
+                      alt={tool}
+                      className="w-18 h-18 md:w-20 md:h-20 object-contain filter invert transition-transform duration-200 hover:scale-120 active:scale-95 drop-shadow-md"
+                    />
+                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/90 text-white text-xs font-mono-code px-2 py-0.5 rounded border border-white/15 whitespace-nowrap shadow-lg z-30">
+                      {tool}
+                    </span>
+                  </div>
+                );
+              }
+
+              // Fallback clean text badge
+              return (
+                <div
+                  key={tool}
+                  className="font-mono-code text-sm font-semibold text-white/90 transition-transform duration-200 hover:scale-110 active:scale-95 cursor-default"
+                >
+                  {tool}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
@@ -193,18 +241,31 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
     }
   }, [isOpen, originRect]);
 
-  // ── Scroll lock ───────────────────────────────────────────────────────────
+  // ── Instant Audio Cutoff Helper ──────────────────────────────────────────
+  const silenceAllVideos = useCallback(() => {
+    const overlay = overlayRef.current;
+    if (!overlay) return;
+    const videos = overlay.querySelectorAll<HTMLVideoElement>("video");
+    videos.forEach((v) => {
+      v.muted = true;
+      v.pause();
+    });
+  }, []);
+
+  // ── Scroll lock & audio silence on unmount / close ────────────────────────
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
     }
     return () => {
       document.body.style.overflow = "";
+      silenceAllVideos();
     };
-  }, [isOpen]);
+  }, [isOpen, silenceAllVideos]);
 
   // ── Close ─────────────────────────────────────────────────────────────────
   const handleClose = useCallback(() => {
+    silenceAllVideos();
     const overlay = overlayRef.current;
     if (isClosingRef.current || isTransitioning) return;
     isClosingRef.current = true;
@@ -216,14 +277,18 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
 
     setIsExpanded(false);
     collapseFromFullscreen(overlay, originRect, () => {
+      silenceAllVideos();
       onClose();
     });
-  }, [originRect, onClose, isTransitioning]);
+  }, [originRect, onClose, isTransitioning, silenceAllVideos]);
 
   // ── Seamless Slot-Based Diamond Transition ────────────────────────────────
   const startTransition = useCallback(
     (targetIndex: number, direction: "next" | "prev") => {
       if (isTransitioning) return;
+      // Immediately stop all sound the microsecond the transition is triggered
+      silenceAllVideos();
+
       const targetProject = projects[targetIndex];
       if (!targetProject) return;
 
@@ -397,62 +462,70 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
       {/* ── Bottom Controls Bar (Navigation + ESC) ── */}
       <div
         className={[
-          "absolute bottom-6 right-6 md:right-10 z-30 flex items-center gap-4",
+          "absolute bottom-8 right-8 md:right-12 z-30 flex items-center gap-6 md:gap-8",
           "transition-opacity duration-300",
           isExpanded ? "opacity-100" : "opacity-0 pointer-events-none",
         ].join(" ")}
       >
-        {/* Previous Button — rendered only when not on project 01 */}
+        {/* Previous Button — clean large curved left sketch arrow */}
         {fsIndex > 0 && (
           <button
             onClick={handlePrev}
             disabled={isTransitioning}
             className={[
-              "font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md",
-              "transition-all duration-200",
-              isTransitioning
-                ? "opacity-30 cursor-not-allowed"
-                : "hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
+              "group relative flex items-center justify-center bg-transparent border-none p-1 cursor-pointer",
+              "transition-transform duration-200 hover:scale-125 active:scale-95 focus-visible:outline-none focus-visible:scale-110",
+              isTransitioning ? "opacity-30 cursor-not-allowed pointer-events-none" : "",
             ].join(" ")}
-            style={{ fontSize: "11px", letterSpacing: "0.12em" }}
             aria-label="Previous project"
+            title="Previous project"
           >
-            ← PREV
+            <img
+              src="/sketch/prev.png"
+              alt="Previous"
+              className="w-14 h-14 md:w-18 md:h-18 object-contain filter invert drop-shadow-md"
+            />
           </button>
         )}
 
-        {/* Next Button — rendered only when not on the last project */}
+        {/* Next Button — clean large curved right sketch arrow */}
         {fsIndex < projects.length - 1 && (
           <button
             onClick={handleNext}
             disabled={isTransitioning}
             className={[
-              "font-extended text-[#D9D9D9] uppercase border border-[rgba(217,217,217,0.12)] px-4 py-2 bg-[#55100D]/70 backdrop-blur-md",
-              "transition-all duration-200",
-              isTransitioning
-                ? "opacity-30 cursor-not-allowed"
-                : "hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
+              "group relative flex items-center justify-center bg-transparent border-none p-1 cursor-pointer",
+              "transition-transform duration-200 hover:scale-125 active:scale-95 focus-visible:outline-none focus-visible:scale-110",
+              isTransitioning ? "opacity-30 cursor-not-allowed pointer-events-none" : "",
             ].join(" ")}
-            style={{ fontSize: "11px", letterSpacing: "0.12em" }}
             aria-label="Next project"
+            title="Next project"
           >
-            NEXT →
+            <img
+              src="/sketch/next.png"
+              alt="Next"
+              className="w-14 h-14 md:w-18 md:h-18 object-contain filter invert drop-shadow-md"
+            />
           </button>
         )}
 
-        {/* Single Designated Exit Button */}
+        {/* Single Designated Exit / Escape Button — Sketched X Icon */}
         <button
           onClick={handleClose}
           disabled={isTransitioning}
           className={[
-            "font-mono-code text-[#D9D9D9] border border-[rgba(217,217,217,0.12)] px-3 py-2 bg-[#55100D]/70 backdrop-blur-md",
-            "transition-all duration-200 hover:bg-[#DD0200] hover:border-[#DD0200] active:bg-[#990000]",
-            isTransitioning ? "opacity-30 cursor-not-allowed" : "",
+            "group relative flex items-center justify-center bg-transparent border-none p-1 cursor-pointer ml-2",
+            "transition-transform duration-200 hover:scale-125 hover:rotate-90 active:scale-95 focus-visible:outline-none focus-visible:scale-110",
+            isTransitioning ? "opacity-30 cursor-not-allowed pointer-events-none" : "",
           ].join(" ")}
-          style={{ fontSize: "10px", letterSpacing: "0.15em" }}
-          aria-label="Close fullscreen"
+          aria-label="Close fullscreen (ESC)"
+          title="Close (ESC)"
         >
-          ✕ ESC
+          <img
+            src="/sketch/esc.png"
+            alt="Close"
+            className="w-12 h-12 md:w-16 md:h-16 object-contain filter invert drop-shadow-md"
+          />
         </button>
       </div>
 
@@ -463,11 +536,11 @@ export const ProjectFullscreen: React.FC<ProjectFullscreenProps> = ({
           isExpanded ? "opacity-100" : "opacity-0",
         ].join(" ")}
       >
-        <span className="font-mono-code text-[10px] tracking-[0.2em]">
-          <span className="text-[#DD0200] font-semibold">
+        <span className="font-mono-code text-xs tracking-[0.2em] bg-black/40 px-3 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+          <span className="text-[#DD0200] font-bold">
             {currentProject?.id}
           </span>
-          <span className="text-[#A99B9A]">
+          <span className="text-white/60">
             {" "}
             / {String(projects.length).padStart(2, "0")}
           </span>

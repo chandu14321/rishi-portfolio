@@ -151,8 +151,17 @@ export function MusicPlayer({
 
       {/* Mini Turntable Container */}
       <div
-        className="relative cursor-pointer h-20 w-20 md:h-24 md:w-24 group transition-transform duration-300 hover:scale-105"
+        className="relative cursor-pointer h-24 w-24 md:h-28 md:w-28 group transition-transform duration-300 hover:scale-105 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DD0200] focus-visible:ring-offset-2"
         onClick={togglePlay}
+        role="button"
+        tabIndex={0}
+        aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            togglePlay();
+          }
+        }}
         title={isPlaying ? 'Pause Music' : 'Play Music'}
       >
         {/* Tonearm */}
@@ -165,7 +174,7 @@ export function MusicPlayer({
           {/* Tonearm base */}
           <div className="absolute top-0 right-0 w-4 h-4 md:w-5 md:h-5 rounded-full bg-zinc-300 dark:bg-zinc-700 shadow-md transform translate-x-1/2 -translate-y-1/2 border-2 border-zinc-100 dark:border-zinc-800 z-10" />
           {/* Tonearm stick & Needle */}
-          <div className="absolute top-0 right-[6px] md:right-[8px] w-[90%] h-1 bg-zinc-300 dark:bg-zinc-600 rounded-full origin-right -rotate-12 shadow-sm flex items-center justify-start">
+          <div className="absolute top-0 right-1.5 md:right-2 w-[90%] h-1 bg-zinc-300 dark:bg-zinc-600 rounded-full origin-right -rotate-12 shadow-sm flex items-center justify-start">
             {/* Needle */}
             <div className="w-2 h-2 md:w-3 md:h-3 bg-zinc-800 dark:bg-zinc-400 rounded-full shadow-md transform -translate-x-1/2" />
           </div>

@@ -49,9 +49,9 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                 className={[
                   'group w-full text-left py-5 md:py-6',
                   'border-b border-white/10 last:border-0',
-                  'transition-opacity duration-300',
-                  'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dd0200]',
-                  isActive ? 'opacity-100' : 'opacity-30',
+                  'transition-all duration-300',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dd0200] focus-visible:ring-offset-2 focus-visible:ring-offset-black',
+                  isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75',
                 ].join(' ')}
                 onMouseEnter={() => {
                   if (!isTouch) onHover(index);
@@ -82,7 +82,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                   {/* Animated arrow — only on active item */}
                   <span
                     className={[
-                      'flex-shrink-0 transition-opacity duration-300',
+                      'shrink-0 transition-opacity duration-300',
                       isActive ? 'opacity-100' : 'opacity-0',
                     ].join(' ')}
                     aria-hidden="true"
@@ -110,12 +110,12 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                 <div
                   className={[
                     'overflow-hidden transition-all duration-300',
-                    isActive ? 'max-h-6 mt-2 opacity-100' : 'max-h-0 mt-0 opacity-0',
+                    isActive ? 'max-h-8 mt-2.5 opacity-100' : 'max-h-0 mt-0 opacity-0',
                   ].join(' ')}
                 >
                   <p
-                    className="font-extended text-white/40 uppercase"
-                    style={{ fontSize: '10px', letterSpacing: '0.18em' }}
+                    className="font-extended text-[#D9D9D9]/80 uppercase font-semibold"
+                    style={{ fontSize: '11.5px', letterSpacing: '0.16em' }}
                   >
                     {project.category}&nbsp;&nbsp;·&nbsp;&nbsp;{project.year}
                   </p>

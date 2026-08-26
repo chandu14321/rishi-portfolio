@@ -46,7 +46,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
         <div className="flex items-center">
           <h2
             id="hero-role-title"
-            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium uppercase text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[-35px]"
+            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium uppercase text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-10 -translate-x-8.75"
           >
             {roleTitle}
           </h2>
@@ -56,7 +56,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
         <div className="flex items-center">
           <span
             id="hero-year-tag"
-            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-[40px] translate-x-[35px]"
+            className="font-extended text-[15px] sm:text-[17px] md:text-[21px] lg:text-[25px] xl:text-[28px] font-medium text-[#0B0B0B] tracking-[-0.01em] leading-none translate-y-10 translate-x-8.75"
           >
             {year}
           </span>
@@ -66,7 +66,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
       {/* Main Monumental Wordmark: PORTF + [PORTRAIT] + LIO */}
       <div
         id="hero-main-title"
-        className="relative w-full flex items-center justify-center text-[#0B0B0B] mt-[-2px] mb-1"
+        className="relative w-full flex items-center justify-center text-[#0B0B0B] -mt-0.5 mb-1"
       >
         {/* Left Typography Block: PORTF with ultra-tight negative letter spacing */}
         <div
@@ -88,7 +88,7 @@ export const HeroTypography: React.FC<HeroTypographyProps> = ({
         {/* Integrated Stylized Portrait sitting snugly between F and L (enlarged by +30%) */}
         <div
           ref={portraitRef as React.Ref<HTMLDivElement>}
-          className="relative -ml-2 sm:-ml-3.5 md:-ml-4 -mr-3 sm:-mr-5 md:-mr-6 flex-shrink-0 flex items-center justify-center -my-6 sm:-my-8 md:-my-10"
+          className="relative -ml-2 sm:-ml-3.5 md:-ml-4 -mr-3 sm:-mr-5 md:-mr-6 shrink-0 flex items-center justify-center -my-6 sm:-my-8 md:-my-10"
           style={{
             width: "clamp(138px, 21.8vw, 278px)",
             height: "clamp(150px, 23.4vw, 299px)",
